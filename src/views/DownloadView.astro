@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../layout/BaseLayout.astro";
 import { DEFAULT_LOCALE, useTranslations } from "../i18n/utils";
+import { getLatestRelease, RELEASES_PAGE_URL } from "../utils/releases";
 
 export interface Props {
   lang?: string;
@@ -8,6 +9,7 @@ export interface Props {
 
 const { lang = DEFAULT_LOCALE } = Astro.props;
 const { t } = useTranslations(lang);
+const release = await getLatestRelease();
 ---
 
 <BaseLayout title={t("download.download")} description={t("download.description")} lang={lang} schemaType="software">
@@ -17,8 +19,12 @@ const { t } = useTranslations(lang);
         <span class="w-2 h-2 rounded-full bg-light-secondary"></span>
         <span class="font-label text-label-sm text-light-on-surface-variant">
           {t("download.current_version")}:{" "}
-          <a href="/changelog" class="text-light-on-surface font-semibold underline decoration-light-outline-variant underline-offset-4">
-            3.0.0
+          <a
+            href="/changelog"
+            data-release-version
+            class="text-light-on-surface font-semibold underline decoration-light-outline-variant underline-offset-4"
+          >
+            {release.version}
           </a>
         </span>
       </div>
@@ -43,15 +49,46 @@ const { t } = useTranslations(lang);
           <h2 class="font-headline text-headline-md text-light-on-surface">Windows</h2>
           <p class="font-body text-body-md text-light-on-surface-variant">{t("download.windows_desc")}</p>
         </div>
-        <div class="flex flex-wrap gap-gutter-sm">
-          <a
-            href="https://github.com/manuelernestog/weektodo/releases/download/v3.0.0/WeekToDo.Setup.3.0.0.exe"
-            data-download-link
-            class="download-link inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change font-label text-label-lg"
-          >
-            <span class="material-symbols-outlined text-body-md" aria-hidden="true">download</span>
-            <span>64-bit {t("download.installer")} (.exe)</span>
-          </a>
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex flex-wrap items-center gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant w-12">x64</span>
+            <a
+              href={release.assets.windows_x64_exe}
+              data-release-asset="windows_x64_exe"
+              data-download-link
+              class="download-link inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change font-label text-label-lg"
+            >
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">download</span>
+              <span>.exe</span>
+            </a>
+            <a
+              href={release.assets.windows_x64_msi}
+              data-release-asset="windows_x64_msi"
+              data-download-link
+              class="download-link px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change font-label text-label-lg"
+            >
+              .msi
+            </a>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant w-12">ARM64</span>
+            <a
+              href={release.assets.windows_arm64_exe}
+              data-release-asset="windows_arm64_exe"
+              data-download-link
+              class="download-link px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change font-label text-label-lg"
+            >
+              .exe
+            </a>
+            <a
+              href={release.assets.windows_arm64_msi}
+              data-release-asset="windows_arm64_msi"
+              data-download-link
+              class="download-link px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change font-label text-label-lg"
+            >
+              .msi
+            </a>
+          </div>
         </div>
       </div>
 
@@ -85,19 +122,21 @@ const { t } = useTranslations(lang);
         </div>
         <div class="flex flex-wrap gap-gutter-sm">
           <a
-            href="https://github.com/manuelernestog/weektodo/releases/download/v3.0.0/WeekToDo-3.0.0.dmg"
+            href={release.assets.macos_arm64_dmg}
+            data-release-asset="macos_arm64_dmg"
             data-download-link
             class="download-link inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change font-label text-label-lg"
           >
             <span class="material-symbols-outlined text-body-md" aria-hidden="true">download</span>
-            <span>.dmg</span>
+            <span>Apple Silicon (.dmg)</span>
           </a>
           <a
-            href="https://github.com/manuelernestog/weektodo/releases/download/v3.0.0/WeekToDo-3.0.0.pkg"
+            href={release.assets.macos_x64_dmg}
+            data-release-asset="macos_x64_dmg"
             data-download-link
             class="download-link inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change font-label text-label-lg"
           >
-            <span>.pkg {t("download.installer")}</span>
+            <span>Intel (.dmg)</span>
           </a>
         </div>
       </div>
@@ -112,51 +151,99 @@ const { t } = useTranslations(lang);
           <h2 class="font-headline text-headline-md text-light-on-surface">Linux</h2>
           <p class="font-body text-body-md text-light-on-surface-variant">{t("download.linux_desc")}</p>
         </div>
-        <div class="flex flex-wrap gap-gutter-xs">
-          <a
-            href="https://github.com/manuelernestog/weektodo/releases/download/v3.0.0/WeekToDo_3.0.0_amd64.deb"
-            data-download-link
-            class="download-link px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change font-label text-label-lg"
-          >
-            .deb
-          </a>
-          <a
-            href="https://github.com/manuelernestog/weektodo/releases/download/v3.0.0/WeekToDo-3.0.0.x86_64.rpm"
-            data-download-link
-            class="download-link px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change font-label text-label-lg"
-          >
-            .rpm
-          </a>
-          <a
-            href="https://github.com/manuelernestog/weektodo/releases/download/v3.0.0/WeekToDo-3.0.0.pacman"
-            data-download-link
-            class="download-link px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change font-label text-label-lg"
-          >
-            .pacman
-          </a>
-          <a
-            href="https://snapcraft.io/weektodo"
-            target="_blank"
-            rel="noopener noreferrer"
-            data-download-link
-            class="download-link px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change font-label text-label-lg"
-          >
-            Snap
-          </a>
-          <a
-            href="https://github.com/manuelernestog/weektodo/releases/download/v3.0.0/WeekToDo-3.0.0.AppImage"
-            data-download-link
-            class="download-link px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change font-label text-label-lg"
-          >
-            AppImage
-          </a>
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex flex-wrap items-center gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant w-12">x64</span>
+            <a
+              href={release.assets.linux_x64_deb}
+              data-release-asset="linux_x64_deb"
+              data-download-link
+              class="download-link px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change font-label text-label-lg"
+            >
+              .deb
+            </a>
+            <a
+              href={release.assets.linux_x64_rpm}
+              data-release-asset="linux_x64_rpm"
+              data-download-link
+              class="download-link px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change font-label text-label-lg"
+            >
+              .rpm
+            </a>
+            <a
+              href={release.assets.linux_x64_appimage}
+              data-release-asset="linux_x64_appimage"
+              data-download-link
+              class="download-link px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change font-label text-label-lg"
+            >
+              AppImage
+            </a>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant w-12">ARM64</span>
+            <a
+              href={release.assets.linux_arm64_deb}
+              data-release-asset="linux_arm64_deb"
+              data-download-link
+              class="download-link px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change font-label text-label-lg"
+            >
+              .deb
+            </a>
+            <a
+              href={release.assets.linux_arm64_rpm}
+              data-release-asset="linux_arm64_rpm"
+              data-download-link
+              class="download-link px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change font-label text-label-lg"
+            >
+              .rpm
+            </a>
+            <a
+              href={release.assets.linux_arm64_appimage}
+              data-release-asset="linux_arm64_appimage"
+              data-download-link
+              class="download-link px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change font-label text-label-lg"
+            >
+              AppImage
+            </a>
+          </div>
+          <div class="pt-gutter-xs">
+            <a
+              href="https://snapcraft.io/weektodo"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-download-link
+              class="download-link inline-flex px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change font-label text-label-lg"
+            >
+              Snap Store
+            </a>
+          </div>
         </div>
       </div>
     </div>
 
+    <!-- Android -->
+    <div class="max-w-6xl mx-auto border-x border-t border-light-outline-variant p-gutter-xl flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+      <div class="flex flex-col gap-gutter-xs">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-lg text-light-on-surface" aria-hidden="true">android</span>
+          <span class="font-label text-label-sm text-light-secondary">MOBILE · ANDROID</span>
+        </div>
+        <h2 class="font-headline text-headline-md text-light-on-surface">Android</h2>
+      </div>
+      <a
+        href={release.assets.android_apk}
+        data-release-asset="android_apk"
+        data-download-link
+        class="download-link inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change font-label text-label-lg shrink-0"
+      >
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">download</span>
+        <span>Android (.apk)</span>
+      </a>
+    </div>
+
     <div class="max-w-6xl mx-auto border-x border-t border-light-outline-variant p-gutter-lg text-center">
       <a
-        href="https://github.com/manuelernestog/weektodo/releases"
+        href={RELEASES_PAGE_URL}
         target="_blank"
         rel="noopener noreferrer"
         class="font-body text-body-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change"
@@ -166,3 +253,7 @@ const { t } = useTranslations(lang);
     </div>
   </section>
 </BaseLayout>
+
+<script>
+  import "../scripts/updateReleaseLinks";
+</script>

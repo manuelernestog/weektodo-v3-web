@@ -1,5 +1,6 @@
 ---
 import { DEFAULT_LOCALE, localizePath, useTranslations } from "../i18n/utils";
+import { getLatestRelease } from "../utils/releases";
 
 export interface Props {
   lang?: string;
@@ -7,6 +8,7 @@ export interface Props {
 
 const { lang = DEFAULT_LOCALE } = Astro.props;
 const { t, tList } = useTranslations(lang);
+const release = await getLatestRelease();
 
 const rotatingWords = tList("v3.hero.words");
 const initialWord = rotatingWords[0] ?? "Privacy";
@@ -38,17 +40,38 @@ const downloadHref = localizePath("/download", lang);
     <div class="flex flex-col items-center gap-gutter-sm pt-gutter-xs relative z-20">
       <div class="flex flex-wrap items-center justify-center gap-gutter-sm">
         <!-- Windows -->
-        <a
-          href="https://github.com/manuelernestog/weektodo/releases/download/v3.0.0/WeekToDo.Setup.3.0.0.exe"
-          data-os-cta="windows"
-          data-download-link
-          class="inline-flex items-center justify-center gap-2 px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change font-label text-label-lg"
-        >
-          <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 16 16" aria-hidden="true">
-            <path d="M0 2.25 6.5 1.3v6.2H0V2.25zm7.5-1.1L16 0v7.5H7.5V1.15zM0 8.5h6.5v6.2L0 13.75V8.5zm7.5 0H16V16l-8.5-1.2V8.5z"></path>
-          </svg>
-          <span>Windows</span>
-        </a>
+        <details class="relative" data-os-menu>
+          <summary
+            data-os-cta="windows"
+            class="list-none cursor-pointer inline-flex items-center justify-center gap-2 px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change font-label text-label-lg"
+          >
+            <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M0 2.25 6.5 1.3v6.2H0V2.25zm7.5-1.1L16 0v7.5H7.5V1.15zM0 8.5h6.5v6.2L0 13.75V8.5zm7.5 0H16V16l-8.5-1.2V8.5z"></path>
+            </svg>
+            <span>Windows</span>
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">expand_more</span>
+          </summary>
+          <div class="absolute left-1/2 -translate-x-1/2 mt-2 w-48 rounded-lg border border-light-outline-variant bg-light-surface-container-lowest shadow-lg p-1.5 flex flex-col gap-0.5 text-left z-30">
+            <a
+              href={release.assets.windows_x64_exe}
+              data-release-asset="windows_x64_exe"
+              data-download-link
+              class="flex items-center justify-between px-3 py-1.5 rounded-sm font-label text-label-sm text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change"
+            >
+              <span>x64 Installer</span>
+              <span class="text-light-secondary font-semibold">.exe</span>
+            </a>
+            <a
+              href={release.assets.windows_arm64_exe}
+              data-release-asset="windows_arm64_exe"
+              data-download-link
+              class="flex items-center justify-between px-3 py-1.5 rounded-sm font-label text-label-sm text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change"
+            >
+              <span>ARM64 Installer</span>
+              <span class="text-light-on-surface-variant">.exe</span>
+            </a>
+          </div>
+        </details>
 
         <!-- macOS -->
         <details class="relative" data-os-menu>
@@ -62,22 +85,24 @@ const downloadHref = localizePath("/download", lang);
             <span>macOS</span>
             <span class="material-symbols-outlined text-body-md" aria-hidden="true">expand_more</span>
           </summary>
-          <div class="absolute left-1/2 -translate-x-1/2 mt-2 w-44 rounded-lg border border-light-outline-variant bg-light-surface-container-lowest shadow-lg p-1.5 flex flex-col gap-0.5 text-left z-30">
+          <div class="absolute left-1/2 -translate-x-1/2 mt-2 w-48 rounded-lg border border-light-outline-variant bg-light-surface-container-lowest shadow-lg p-1.5 flex flex-col gap-0.5 text-left z-30">
             <a
-              href="https://github.com/manuelernestog/weektodo/releases/download/v3.0.0/WeekToDo-3.0.0.dmg"
+              href={release.assets.macos_arm64_dmg}
+              data-release-asset="macos_arm64_dmg"
               data-download-link
               class="flex items-center justify-between px-3 py-1.5 rounded-sm font-label text-label-sm text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change"
             >
-              <span>Apple Silicon / Intel</span>
+              <span>Apple Silicon</span>
               <span class="text-light-secondary font-semibold">.dmg</span>
             </a>
             <a
-              href="https://github.com/manuelernestog/weektodo/releases/download/v3.0.0/WeekToDo-3.0.0.pkg"
+              href={release.assets.macos_x64_dmg}
+              data-release-asset="macos_x64_dmg"
               data-download-link
               class="flex items-center justify-between px-3 py-1.5 rounded-sm font-label text-label-sm text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change"
             >
-              <span>Installer</span>
-              <span class="text-light-on-surface-variant">.pkg</span>
+              <span>Intel (x64)</span>
+              <span class="text-light-on-surface-variant">.dmg</span>
             </a>
           </div>
         </details>
@@ -94,34 +119,38 @@ const downloadHref = localizePath("/download", lang);
             <span>Linux</span>
             <span class="material-symbols-outlined text-body-md" aria-hidden="true">expand_more</span>
           </summary>
-          <div class="absolute left-1/2 -translate-x-1/2 mt-2 w-40 rounded-lg border border-light-outline-variant bg-light-surface-container-lowest shadow-lg p-1.5 flex flex-col gap-0.5 text-left z-30">
+          <div class="absolute left-1/2 -translate-x-1/2 mt-2 w-48 rounded-lg border border-light-outline-variant bg-light-surface-container-lowest shadow-lg p-1.5 flex flex-col gap-0.5 text-left z-30">
             <a
-              href="https://github.com/manuelernestog/weektodo/releases/download/v3.0.0/WeekToDo_3.0.0_amd64.deb"
+              href={release.assets.linux_x64_deb}
+              data-release-asset="linux_x64_deb"
               data-download-link
               class="px-3 py-1.5 rounded-sm font-label text-label-sm text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change"
             >
-              .deb (Debian / Ubuntu)
+              .deb (x64 · Debian/Ubuntu)
             </a>
             <a
-              href="https://github.com/manuelernestog/weektodo/releases/download/v3.0.0/WeekToDo-3.0.0.x86_64.rpm"
+              href={release.assets.linux_x64_rpm}
+              data-release-asset="linux_x64_rpm"
               data-download-link
               class="px-3 py-1.5 rounded-sm font-label text-label-sm text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change"
             >
-              .rpm (Fedora / RHEL)
+              .rpm (x64 · Fedora/RHEL)
             </a>
             <a
-              href="https://github.com/manuelernestog/weektodo/releases/download/v3.0.0/WeekToDo-3.0.0.pacman"
+              href={release.assets.linux_x64_appimage}
+              data-release-asset="linux_x64_appimage"
               data-download-link
               class="px-3 py-1.5 rounded-sm font-label text-label-sm text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change"
             >
-              .pacman (Arch)
+              AppImage (x64)
             </a>
             <a
-              href="https://github.com/manuelernestog/weektodo/releases/download/v3.0.0/WeekToDo-3.0.0.AppImage"
+              href={release.assets.linux_arm64_deb}
+              data-release-asset="linux_arm64_deb"
               data-download-link
               class="px-3 py-1.5 rounded-sm font-label text-label-sm text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change"
             >
-              AppImage
+              .deb (ARM64)
             </a>
             <a
               href="https://snapcraft.io/weektodo"
@@ -136,12 +165,23 @@ const downloadHref = localizePath("/download", lang);
         </details>
       </div>
 
-      <a
-        href={downloadHref}
-        class="font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change"
-      >
-        {t("v3.hero.platform_note")}
-      </a>
+      <div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 font-label text-label-sm text-light-on-surface-variant">
+        <a
+          href={release.assets.android_apk}
+          data-release-asset="android_apk"
+          data-download-link
+          class="inline-flex items-center gap-1 hover:text-light-on-surface transition-colors duration-state-change underline decoration-light-outline-variant underline-offset-4"
+        >
+          <span>Android (.apk)</span>
+        </a>
+        <span aria-hidden="true">·</span>
+        <a
+          href={downloadHref}
+          class="hover:text-light-on-surface transition-colors duration-state-change"
+        >
+          {t("v3.hero.platform_note")}
+        </a>
+      </div>
     </div>
   </div>
 
@@ -247,6 +287,8 @@ const downloadHref = localizePath("/download", lang);
 </section>
 
 <script>
+  import "../scripts/updateReleaseLinks";
+
   const wordEl = document.getElementById("hero-rotating-word");
   const cursorEl = document.getElementById("hero-cursor");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

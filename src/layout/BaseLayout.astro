@@ -5,6 +5,7 @@ import NavBar from "../components/NavBar.astro";
 import Footer from "../components/Footer.astro";
 import V2MigrationModal from "../components/V2MigrationModal.astro";
 import { DEFAULT_LOCALE } from "../i18n/utils";
+import { getLatestRelease } from "../utils/releases";
 
 export interface Props {
   title: string;
@@ -40,13 +41,14 @@ if (!noindex && schemaType !== "none") {
   if (customSchema) {
     schema = customSchema;
   } else if (schemaType === "software") {
+    const release = await getLatestRelease();
     schema = {
       "@context": "https://schema.org",
       "@type": "SoftwareApplication",
       name: "WeekToDo",
       applicationCategory: "ProductivityApplication",
-      operatingSystem: "macOS, Windows, Linux",
-      softwareVersion: "3.0.0",
+      operatingSystem: "macOS, Windows, Linux, Android",
+      softwareVersion: release.version,
       description,
       url: canonicalUrl,
       inLanguage: lang,
