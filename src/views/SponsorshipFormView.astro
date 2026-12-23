@@ -1,0 +1,54 @@
+---
+import BaseLayout from "../layout/BaseLayout.astro";
+import { DEFAULT_LOCALE, useTranslations } from "../i18n/utils";
+
+export interface Props {
+  lang?: string;
+}
+
+const { lang = DEFAULT_LOCALE } = Astro.props;
+const { t } = useTranslations(lang);
+---
+
+<BaseLayout title={`${t("sponsor.sponsorship_form")} | WeekToDo`} description={t("sponsor.sponsorship_form_desc")} lang={lang}>
+  <section class="paper-ruled-bg border-b border-light-outline-variant py-section">
+    <div class="max-w-6xl mx-auto px-page-margin flex flex-col items-center text-center gap-gutter-sm">
+      <h1 class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">
+        {t("sponsor.sponsorship_form")}
+      </h1>
+      <p class="font-body text-body-lg text-light-on-surface-variant max-w-2xl text-pretty">
+        Fill the form below to request a sponsorship or if you want to make a collaboration send us an{" "}
+        <a class="underline text-light-secondary" href="mailto:contact@weektodo.me">email</a> with your proposal.
+      </p>
+    </div>
+  </section>
+
+  <section class="border-b border-light-outline-variant bg-light-surface-container-lowest">
+    <div class="max-w-4xl mx-auto border-x border-light-outline-variant p-gutter-xl">
+      <iframe
+        data-tally-src="https://tally.so/embed/w2jALe?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1"
+        width="100%"
+        height="1116"
+        class="w-full border-0"
+        title="WeekToDo Sponsorship"
+      ></iframe>
+    </div>
+  </section>
+</BaseLayout>
+
+<script is:inline>
+  var d = document,
+    w = "https://tally.so/widgets/embed.js",
+    v = function () {
+      "undefined" != typeof Tally
+        ? Tally.loadEmbeds()
+        : d.querySelectorAll("iframe[data-tally-src]:not([src])").forEach(function (e) {
+            e.src = e.dataset.tallySrc;
+          });
+    };
+  if (d.querySelector('script[src="' + w + '"]')) v();
+  else {
+    var s = d.createElement("script");
+    (s.src = w), (s.onload = v), (s.onerror = v), d.body.appendChild(s);
+  }
+</script>

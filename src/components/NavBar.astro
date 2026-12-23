@@ -1,0 +1,194 @@
+---
+import { DEFAULT_LOCALE, LOCALES, localizePath, useTranslations } from "../i18n/utils";
+import { getGithubStars } from "../utils/github";
+
+export interface Props {
+  lang?: string;
+}
+
+const { lang = DEFAULT_LOCALE } = Astro.props;
+const { t } = useTranslations(lang);
+const githubStars = await getGithubStars();
+
+const homeHref = localizePath("/", lang);
+const downloadHref = localizePath("/download", lang);
+const supportHref = localizePath("/support-us", lang);
+
+const localeCodes = LOCALES.map((l) => l.code);
+const pathSegments = Astro.url.pathname.split("/").filter(Boolean);
+const baseSegments = pathSegments.length > 0 && localeCodes.includes(pathSegments[0]) ? pathSegments.slice(1) : pathSegments;
+const currentBasePath = baseSegments.length > 0 ? `/${baseSegments.join("/")}` : "/";
+const isBlogOrSubpage = baseSegments[0] === "blog";
+---
+
+<header class="sticky top-0 z-30 border-b border-light-outline-variant bg-light-surface-container-lowest/95 backdrop-blur-sm">
+  <div class="max-w-6xl mx-auto px-page-margin h-16 flex items-center justify-between gap-gutter-md">
+    <a href={homeHref} class="flex items-center gap-gutter-sm shrink-0">
+      <img src="/logo.png" alt="" width="32" height="32" class="w-8 h-8 shrink-0" aria-hidden="true" />
+      <span class="font-headline text-title-lg text-light-on-surface">WeekToDo</span>
+      <span class="px-gutter-sm py-gutter-xs rounded-full border border-light-outline-variant font-label text-label-sm text-light-on-surface-variant tabular-nums">
+        v3.0
+      </span>
+    </a>
+
+    <div class="flex items-center gap-gutter-md">
+      <nav class="hidden md:flex items-center gap-gutter-md" aria-label="Primary navigation">
+        <a
+          href="/blog/1"
+          class="px-2 py-1.5 rounded-md font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change"
+        >
+          {t("ui.blog")}
+        </a>
+        <a
+          href={supportHref}
+          class="px-2 py-1.5 rounded-md font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change"
+        >
+          {t("ui.support_us")}
+        </a>
+      </nav>
+
+      <div class="hidden md:block h-4 w-px bg-light-outline-variant" aria-hidden="true"></div>
+
+      <div class="flex items-center gap-gutter-xs">
+        {
+          !isBlogOrSubpage && (
+            <details class="relative group" data-lang-menu>
+              <summary
+                class="list-none cursor-pointer inline-flex items-center gap-0.5 px-2 py-1.5 rounded-md text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change"
+                aria-label={t("nav.language")}
+              >
+                <span class="font-label text-label-sm uppercase font-medium">{lang}</span>
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="absolute right-0 mt-2 w-44 max-h-72 overflow-y-auto rounded-lg border border-light-outline-variant bg-light-surface-container-lowest shadow-lg p-1 z-40">
+                {LOCALES.map((loc) => (
+                  <a
+                    href={localizePath(currentBasePath, loc.code)}
+                    class={`flex items-center justify-between px-3 py-1.5 rounded-sm font-label text-label-sm transition-colors duration-state-change ${
+                      loc.code === lang
+                        ? "bg-light-surface-container-low text-light-on-surface font-semibold"
+                        : "text-light-on-surface-variant hover:bg-light-surface hover:text-light-on-surface"
+                    }`}
+                  >
+                    <span>{loc.name}</span>
+                    <span class="uppercase text-light-outline">{loc.code}</span>
+                  </a>
+                ))}
+              </div>
+            </details>
+          )
+        }
+
+        <a
+          href="https://github.com/manuelernestog/weektodo"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change"
+          aria-label="GitHub repository and stars"
+        >
+          <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              fill-rule="evenodd"
+              clip-rule="evenodd"
+              d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
+            ></path>
+          </svg>
+          <span class="font-label text-label-sm tabular-nums" data-github-stars>{githubStars}</span>
+        </a>
+
+        <a
+          href={downloadHref}
+          class="hidden sm:inline-flex items-center justify-center gap-gutter-sm ml-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change"
+        >
+          <span class="font-label text-label-lg">{t("nav.download_now")}</span>
+        </a>
+
+        <details class="relative md:hidden" data-mobile-menu>
+          <summary
+            class="list-none cursor-pointer w-9 h-9 rounded-md flex items-center justify-center text-light-on-surface hover:bg-light-surface-container-low"
+            aria-label="Toggle navigation menu"
+          >
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </summary>
+          <div class="absolute right-0 mt-2 w-60 rounded-lg border border-light-outline-variant bg-light-surface-container-lowest shadow-lg p-3 flex flex-col gap-1 z-40">
+            <a href="/blog/1" class="px-3 py-2 rounded-sm font-label text-label-lg text-light-on-surface hover:bg-light-surface">
+              {t("ui.blog")}
+            </a>
+            <a href={supportHref} class="px-3 py-2 rounded-sm font-label text-label-lg text-light-on-surface hover:bg-light-surface">
+              {t("ui.support_us")}
+            </a>
+            <a
+              href="https://github.com/manuelernestog/weektodo"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-3 py-2 rounded-sm font-label text-label-lg text-light-on-surface hover:bg-light-surface flex items-center justify-between"
+            >
+              <span>GitHub</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-github-stars>
+                {githubStars}
+              </span>
+            </a>
+            <div class="border-t border-light-outline-variant my-1"></div>
+            <a
+              href={downloadHref}
+              class="px-4 py-2 rounded-full bg-light-primary text-light-on-primary text-center font-label text-label-lg hover:bg-light-primary-container"
+            >
+              {t("nav.download_now")}
+            </a>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+</header>
+
+<script>
+  document.addEventListener("click", (event) => {
+    const target = event.target as Node | null;
+    document.querySelectorAll<HTMLDetailsElement>("[data-lang-menu][open], [data-mobile-menu][open]").forEach((el) => {
+      if (!target || !el.contains(target)) {
+        el.removeAttribute("open");
+      }
+    });
+  });
+
+  const CACHE_KEY = "wt_gh_stars";
+  const CACHE_TTL = 60 * 60 * 1000;
+
+  function applyStars(text: string, suffix = "") {
+    document.querySelectorAll<HTMLElement>("[data-github-stars]").forEach((el) => {
+      const wantPlus = el.hasAttribute("data-github-stars-plus");
+      el.textContent = wantPlus ? `${text.toUpperCase()}+` : text + suffix;
+    });
+  }
+
+  try {
+    const raw = sessionStorage.getItem(CACHE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw) as { stars: string; ts: number };
+      if (parsed.stars && Date.now() - parsed.ts < CACHE_TTL) {
+        applyStars(parsed.stars);
+      } else {
+        sessionStorage.removeItem(CACHE_KEY);
+      }
+    }
+
+    if (!sessionStorage.getItem(CACHE_KEY)) {
+      fetch("https://api.github.com/repos/manuelernestog/weektodo", {
+        headers: { Accept: "application/vnd.github+json" },
+      })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((data: { stargazers_count?: unknown } | null) => {
+          if (data && typeof data.stargazers_count === "number" && data.stargazers_count > 0) {
+            const c = data.stargazers_count;
+            const formatted = c >= 1000 ? `${(c / 1000).toFixed(1).replace(/\.0$/, "")}k` : String(c);
+            sessionStorage.setItem(CACHE_KEY, JSON.stringify({ stars: formatted, ts: Date.now() }));
+            applyStars(formatted);
+          }
+        })
+        .catch(() => {});
+    }
+  } catch {
+    // ignore storage/network errors
+  }
+</script>

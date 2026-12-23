@@ -1,0 +1,122 @@
+---
+import BaseLayout from "./BaseLayout.astro";
+
+interface Props {
+  frontmatter?: {
+    title: string;
+    description: string;
+    pubDate?: string;
+    updatedDate?: string;
+    heroImage?: string;
+    noindex?: boolean;
+  };
+  content?: {
+    title: string;
+    description: string;
+    pubDate?: string;
+    updatedDate?: string;
+    heroImage?: string;
+    noindex?: boolean;
+  };
+}
+
+const meta = Astro.props.frontmatter ?? Astro.props.content;
+const rawTitle = meta?.title ?? "WeekToDo";
+const title = rawTitle;
+const documentTitle = rawTitle.toLowerCase().includes("weektodo") ? rawTitle : `${rawTitle} | WeekToDo`;
+const description = meta?.description ?? "";
+const pubDate = meta?.pubDate;
+const updatedDate = meta?.updatedDate;
+const heroImage = meta?.heroImage;
+const noindex = meta?.noindex ?? false;
+
+const siteOrigin = Astro.site?.toString().replace(/\/$/, "") ?? "https://weektodo.me";
+const ensureTrailingSlash = (p: string) => (p.endsWith("/") ? p : `${p}/`);
+const canonicalUrl = new URL(ensureTrailingSlash(Astro.url.pathname), siteOrigin).toString();
+
+const parsedPubDate = pubDate ? new Date(pubDate) : null;
+const isoPubDate = parsedPubDate && !Number.isNaN(parsedPubDate.getTime()) ? parsedPubDate.toISOString() : undefined;
+const parsedUpdatedDate = updatedDate ? new Date(updatedDate) : null;
+const isoUpdatedDate =
+  parsedUpdatedDate && !Number.isNaN(parsedUpdatedDate.getTime()) ? parsedUpdatedDate.toISOString() : undefined;
+
+const isBlogPost = Boolean(pubDate);
+const postImageUrl = heroImage ? new URL(heroImage, siteOrigin).toString() : `${siteOrigin}/weektodo_social_img.webp`;
+
+const blogSchema = isBlogPost
+  ? {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      headline: title,
+      description,
+      image: postImageUrl,
+      url: canonicalUrl,
+      inLanguage: "en",
+      ...(isoPubDate ? { datePublished: isoPubDate } : {}),
+      ...(isoUpdatedDate ? { dateModified: isoUpdatedDate } : {}),
+      author: {
+        "@type": "Person",
+        name: "Manuel Ernesto Garcia",
+        url: "https://manuelernestog.github.io",
+      },
+      publisher: {
+        "@type": "Organization",
+        name: "WeekToDo",
+        url: siteOrigin,
+        logo: {
+          "@type": "ImageObject",
+          url: `${siteOrigin}/logo.png`,
+        },
+      },
+    }
+  : undefined;
+---
+
+<BaseLayout
+  title={documentTitle}
+  description={description}
+  image={heroImage}
+  noindex={noindex}
+  ogType={isBlogPost ? "article" : "website"}
+  publishedTime={isoPubDate}
+  customSchema={blogSchema}
+>
+  <section class="paper-ruled-bg border-b border-light-outline-variant py-section">
+    <div class="max-w-4xl mx-auto px-page-margin flex flex-col items-center text-center gap-gutter-sm">
+      {
+        pubDate && (
+          <span class="px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-sm text-light-on-surface-variant tabular-nums">
+            {pubDate}
+          </span>
+        )
+      }
+      <h1 class="font-display text-display-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
+        {title}
+      </h1>
+      {
+        description && (
+          <p class="font-body text-body-lg text-light-on-surface-variant max-w-2xl text-pretty">
+            {description}
+          </p>
+        )
+      }
+    </div>
+  </section>
+
+  <section class="border-b border-light-outline-variant bg-light-surface-container-lowest">
+    <div class="max-w-4xl mx-auto border-x border-light-outline-variant px-gutter-xl py-section">
+      <article class="prose prose-zinc dark:prose-invert max-w-none prose-headings:font-headline prose-a:text-light-secondary">
+        {
+          heroImage && (
+            <img
+              class="my-6 w-full h-auto rounded-xl border border-light-outline-variant object-cover"
+              src={heroImage}
+              alt={title}
+            />
+          )
+        }
+        <slot />
+      </article>
+    </div>
+  </section>
+</BaseLayout>

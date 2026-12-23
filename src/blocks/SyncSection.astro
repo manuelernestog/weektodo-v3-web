@@ -1,0 +1,185 @@
+---
+import { DEFAULT_LOCALE, useTranslations } from "../i18n/utils";
+import { getGithubStars } from "../utils/github";
+
+export interface Props {
+  lang?: string;
+}
+
+const { lang = DEFAULT_LOCALE } = Astro.props;
+const { t } = useTranslations(lang);
+const githubStars = await getGithubStars();
+---
+
+<section id="sync" class="border-b border-light-outline-variant bg-light-surface-container-lowest">
+  <div class="max-w-6xl mx-auto border-x border-light-outline-variant grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-light-outline-variant">
+    <!-- Left: Sync Visual Diagram -->
+    <div class="lg:col-span-7 px-gutter-lg py-12 md:px-10 md:py-16 lg:px-12 lg:py-20 flex flex-col justify-between gap-gutter-xl reveal-on-scroll">
+      <div class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-sm font-semibold text-light-primary">{t("v3.sync.eyebrow")}</span>
+        <h2 class="font-headline text-headline-md text-light-on-surface text-balance">
+          {t("v3.sync.title")}
+        </h2>
+        <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+          {t("v3.sync.desc")}
+        </p>
+      </div>
+
+      <div class="rounded-xl border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg shadow-sm flex flex-col gap-gutter-md transition-transform duration-300 ease-out hover:-translate-y-0.5">
+        <!-- Top Status Bar -->
+        <div class="flex items-center justify-between gap-gutter-sm border-b border-light-outline-variant pb-gutter-sm">
+          <div class="inline-flex items-center gap-gutter-xs">
+            <span class="w-2 h-2 rounded-full bg-light-primary status-pulse"></span>
+            <span class="font-label text-label-sm text-light-on-surface font-medium">{t("v3.sync.e2e")}</span>
+          </div>
+          <span class="font-mono text-label-sm text-light-on-surface-variant">AES-256 · Zero-Knowledge</span>
+        </div>
+
+        <!-- Device Tunnel Diagram -->
+        <div class="grid grid-cols-1 sm:grid-cols-[1fr_auto_1fr] items-center gap-gutter-sm py-gutter-xs">
+          <div class="rounded-lg border border-light-outline-variant bg-light-surface p-gutter-md flex items-center gap-gutter-sm">
+            <span class="w-9 h-9 rounded-md border border-light-outline-variant bg-light-surface-container-lowest flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-md text-light-on-surface" aria-hidden="true">laptop_mac</span>
+            </span>
+            <div class="flex flex-col min-w-0">
+              <span class="font-title text-title-md text-light-on-surface leading-tight">{t("v3.sync.desktop")}</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant truncate">macOS · Win · Linux</span>
+            </div>
+          </div>
+
+          <div class="flex sm:flex-col items-center justify-center gap-1 px-gutter-xs">
+            <div class="hidden sm:flex items-center gap-1.5 text-light-outline">
+              <span class="w-8 h-[2px] overflow-hidden flex items-center" aria-hidden="true">
+                <span class="e2e-dots-track block"></span>
+              </span>
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm font-medium shrink-0">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">lock</span>
+                <span>E2E</span>
+              </span>
+              <span class="w-8 h-[2px] overflow-hidden flex items-center" aria-hidden="true">
+                <span class="e2e-dots-track block"></span>
+              </span>
+            </div>
+            <div class="flex sm:hidden items-center justify-center py-1">
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm font-medium">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">lock</span>
+                <span>E2E</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="rounded-lg border border-light-outline-variant bg-light-surface p-gutter-md flex items-center gap-gutter-sm">
+            <span class="w-9 h-9 rounded-md border border-light-outline-variant bg-light-surface-container-lowest flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-md text-light-on-surface" aria-hidden="true">devices</span>
+            </span>
+            <div class="flex flex-col min-w-0">
+              <span class="font-title text-title-md text-light-on-surface leading-tight">{t("v3.sync.devices")}</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant truncate">Sync &amp; Backups</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sync Providers Chips -->
+        <div class="flex flex-wrap gap-gutter-xs pt-gutter-xs border-t border-light-outline-variant">
+          <span class="inline-flex items-center gap-1.5 px-gutter-sm py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface font-label text-label-sm text-light-on-surface">
+            <span class="material-symbols-outlined text-body-md text-light-primary" aria-hidden="true">folder_shared</span>
+            <span>Shared Folders</span>
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-gutter-sm py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface font-label text-label-sm text-light-on-surface">
+            <span class="material-symbols-outlined text-body-md text-light-primary" aria-hidden="true">sync</span>
+            <span>Syncthing</span>
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-gutter-sm py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface font-label text-label-sm text-light-on-surface">
+            <span class="material-symbols-outlined text-body-md text-light-primary" aria-hidden="true">cloud_done</span>
+            <span>Google Drive</span>
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-gutter-sm py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface font-label text-label-sm text-light-on-surface">
+            <span class="material-symbols-outlined text-body-md text-light-primary" aria-hidden="true">dns</span>
+            <span>WebDAV</span>
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-gutter-sm py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface font-label text-label-sm text-light-on-surface">
+            <span class="material-symbols-outlined text-body-md text-light-primary" aria-hidden="true">backup</span>
+            <span>Local Backups</span>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Native Mobile Companion + Community Proof -->
+    <div class="lg:col-span-5 px-gutter-lg py-12 md:px-10 md:py-16 lg:px-12 lg:py-20 flex flex-col justify-between gap-gutter-xl reveal-on-scroll reveal-on-scroll-delay">
+      <div class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span class="font-label text-label-sm font-semibold text-light-primary">{t("v3.sync.mobile_eyebrow")}</span>
+          <span class="inline-flex items-center gap-1.5 px-gutter-sm py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">
+            <span class="w-1.5 h-1.5 rounded-full bg-light-secondary"></span>
+            <span>{t("v3.sync.mobile_badge")}</span>
+          </span>
+        </div>
+        <h3 class="font-title text-title-lg text-light-on-surface">{t("v3.sync.mobile_title")}</h3>
+        <p class="font-body text-body-md text-light-on-surface-variant">
+          {t("v3.sync.mobile_desc")}
+        </p>
+        <div class="flex flex-wrap items-center gap-gutter-xs pt-gutter-xs">
+          <!-- <span class="inline-flex items-center gap-1.5 px-gutter-sm py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface font-label text-label-sm text-light-on-surface">
+            <span class="material-symbols-outlined text-body-md text-light-primary" aria-hidden="true">smartphone</span>
+            <span>iOS</span>
+          </span> -->
+          <span class="inline-flex items-center gap-1.5 px-gutter-sm py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface font-label text-label-sm text-light-on-surface">
+            <span class="material-symbols-outlined text-body-md text-light-primary" aria-hidden="true">smartphone</span>
+            <span>Android</span>
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-gutter-sm py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface font-label text-label-sm text-light-on-surface-variant">
+            <span class="material-symbols-outlined text-body-md text-light-secondary" aria-hidden="true">bolt</span>
+            <span>{t("v3.sync.mobile_f1")}</span>
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-gutter-sm py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface font-label text-label-sm text-light-on-surface-variant">
+            <span class="material-symbols-outlined text-body-md text-light-secondary" aria-hidden="true">cloud_off</span>
+            <span>{t("v3.sync.mobile_f2")}</span>
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-gutter-sm py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface font-label text-label-sm text-light-on-surface-variant">
+            <span class="material-symbols-outlined text-body-md text-light-secondary" aria-hidden="true">sync_lock</span>
+            <span>{t("v3.sync.mobile_f3")}</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Compact Mobile Companion Preview -->
+      <div class="rounded-xl border border-light-outline-variant bg-light-surface p-gutter-md flex flex-col gap-gutter-xs transition-transform duration-300 ease-out hover:-translate-y-0.5">
+        <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-xs">
+          <span class="font-label text-label-sm font-medium text-light-on-surface">Today · Mon 7 Dec</span>
+          <span class="inline-flex items-center gap-1 font-label text-label-sm text-light-on-surface-variant">
+            <span class="w-1.5 h-1.5 rounded-full bg-light-primary status-pulse"></span>
+            <span>Synced</span>
+          </span>
+        </div>
+        <div class="flex items-center justify-between py-1">
+          <div class="flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-body-md text-light-primary" aria-hidden="true">check_circle</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant line-through">Morning standup</span>
+          </div>
+          <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums">09:00</span>
+        </div>
+        <div class="flex items-center justify-between py-1">
+          <div class="flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-body-md text-light-outline" aria-hidden="true">radio_button_unchecked</span>
+            <span class="font-label text-label-sm text-light-on-surface">Review release checklist</span>
+          </div>
+          <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums">14:00</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-gutter-md pt-gutter-lg border-t border-light-outline-variant">
+        <div>
+          <div class="font-headline text-headline-md text-light-on-surface tabular-nums">110+</div>
+          <div class="font-label text-label-sm text-light-on-surface-variant">{t("v3.sync.stat_countries")}</div>
+        </div>
+        <div>
+          <div class="font-headline text-headline-md text-light-on-surface tabular-nums" data-github-stars data-github-stars-plus>
+            {githubStars.toUpperCase()}+
+          </div>
+          <div class="font-label text-label-sm text-light-on-surface-variant">{t("v3.sync.stat_stars")}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

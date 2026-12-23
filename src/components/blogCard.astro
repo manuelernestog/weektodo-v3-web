@@ -1,0 +1,39 @@
+---
+export interface Props {
+  title: string;
+  img?: string;
+  desc?: string;
+  url?: string;
+  pubDate?: string;
+}
+
+const { title, img, desc, url = "#", pubDate } = Astro.props;
+---
+
+<article class="group flex flex-col bg-light-surface-container-lowest border border-light-outline-variant rounded-xl overflow-hidden hover:border-light-outline transition-colors duration-state-change">
+  <a href={url} aria-label={title} class="flex flex-col h-full">
+    {
+      img && (
+        <div class="border-b border-light-outline-variant overflow-hidden bg-light-surface">
+          <img
+            width="1600"
+            height="480"
+            class="h-48 w-full object-cover object-center group-hover:scale-[1.02] transition-transform duration-surface-enter"
+            src={img}
+            alt={title}
+            loading="lazy"
+          />
+        </div>
+      )
+    }
+    <div class="p-gutter-lg flex flex-col gap-gutter-xs flex-1">
+      {
+        pubDate && (
+          <span class="font-label text-label-sm text-light-secondary tabular-nums">{pubDate}</span>
+        )
+      }
+      <h2 class="font-headline text-title-lg text-light-on-surface">{title}</h2>
+      {desc && <p class="font-body text-body-md text-light-on-surface-variant line-clamp-3">{desc}</p>}
+    </div>
+  </a>
+</article>

@@ -1,0 +1,217 @@
+---
+import BaseLayout from "../layout/BaseLayout.astro";
+import { DEFAULT_LOCALE, useTranslations } from "../i18n/utils";
+
+export interface Props {
+  lang?: string;
+}
+
+const { lang = DEFAULT_LOCALE } = Astro.props;
+const { t } = useTranslations(lang);
+---
+
+<BaseLayout title={t("download.download")} description={t("download.description")} lang={lang} schemaType="software">
+  <section class="paper-ruled-bg border-b border-light-outline-variant py-section">
+    <div class="max-w-6xl mx-auto px-page-margin flex flex-col items-center text-center gap-gutter-sm">
+      <div class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface-container-lowest">
+        <span class="w-2 h-2 rounded-full bg-light-secondary"></span>
+        <span class="font-label text-label-sm text-light-on-surface-variant">
+          {t("download.current_version")}:{" "}
+          <a href="/changelog" class="text-light-on-surface font-semibold underline decoration-light-outline-variant underline-offset-4">
+            3.0.0
+          </a>
+        </span>
+      </div>
+      <h1 class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">
+        {t("download.download")}
+      </h1>
+      <p class="font-body text-body-lg text-light-on-surface-variant max-w-2xl text-pretty">
+        {t("download.description")}
+      </p>
+    </div>
+  </section>
+
+  <section class="border-b border-light-outline-variant bg-light-surface-container-lowest">
+    <div class="max-w-6xl mx-auto border-x border-light-outline-variant grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-light-outline-variant">
+      <!-- Windows -->
+      <div class="p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-sm text-light-secondary">DESKTOP · WINDOWS</span>
+            <span class="material-symbols-outlined text-title-lg text-light-on-surface" aria-hidden="true">window</span>
+          </div>
+          <h2 class="font-headline text-headline-md text-light-on-surface">Windows</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant">{t("download.windows_desc")}</p>
+        </div>
+        <div class="flex flex-wrap gap-gutter-sm">
+          <a
+            href="https://github.com/manuelernestog/weektodo/releases/download/v3.0.0/WeekToDo.Setup.3.0.0.exe"
+            class="download-link inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change font-label text-label-lg"
+          >
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">download</span>
+            <span>64-bit {t("download.installer")} (.exe)</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- macOS -->
+      <div class="p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-sm text-light-secondary">DESKTOP · MACOS</span>
+            <span class="material-symbols-outlined text-title-lg text-light-on-surface" aria-hidden="true">laptop_mac</span>
+          </div>
+          <h2 class="font-headline text-headline-md text-light-on-surface">macOS</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant">{t("download.mac_desc")}</p>
+          <details class="mt-gutter-xs rounded-md border border-light-outline-variant bg-light-surface p-gutter-sm text-left">
+            <summary class="cursor-pointer font-label text-label-sm text-light-on-surface flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-body-md text-light-secondary" aria-hidden="true">info</span>
+              <span>macOS Gatekeeper note</span>
+            </summary>
+            <p class="mt-gutter-xs font-body text-body-md text-light-on-surface-variant">
+              {t("download.macos_warning")} {t("download.check_it_out")}{" "}
+              <a
+                class="underline text-light-secondary"
+                target="_blank"
+                rel="noopener noreferrer"
+                href="https://support.apple.com/guide/mac-help/open-a-mac-app-from-an-unidentified-developer-mh40616/mac"
+              >
+                {t("download.mac_page")}
+              </a>
+              .
+            </p>
+          </details>
+        </div>
+        <div class="flex flex-wrap gap-gutter-sm">
+          <a
+            href="https://github.com/manuelernestog/weektodo/releases/download/v3.0.0/WeekToDo-3.0.0.dmg"
+            class="download-link inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change font-label text-label-lg"
+          >
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">download</span>
+            <span>.dmg</span>
+          </a>
+          <a
+            href="https://github.com/manuelernestog/weektodo/releases/download/v3.0.0/WeekToDo-3.0.0.pkg"
+            class="download-link inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change font-label text-label-lg"
+          >
+            <span>.pkg {t("download.installer")}</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Linux -->
+      <div class="p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-sm text-light-secondary">DESKTOP · LINUX</span>
+            <span class="material-symbols-outlined text-title-lg text-light-on-surface" aria-hidden="true">terminal</span>
+          </div>
+          <h2 class="font-headline text-headline-md text-light-on-surface">Linux</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant">{t("download.linux_desc")}</p>
+        </div>
+        <div class="flex flex-wrap gap-gutter-xs">
+          <a
+            href="https://github.com/manuelernestog/weektodo/releases/download/v3.0.0/WeekToDo_3.0.0_amd64.deb"
+            class="download-link px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change font-label text-label-lg"
+          >
+            .deb
+          </a>
+          <a
+            href="https://github.com/manuelernestog/weektodo/releases/download/v3.0.0/WeekToDo-3.0.0.x86_64.rpm"
+            class="download-link px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change font-label text-label-lg"
+          >
+            .rpm
+          </a>
+          <a
+            href="https://github.com/manuelernestog/weektodo/releases/download/v3.0.0/WeekToDo-3.0.0.pacman"
+            class="download-link px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change font-label text-label-lg"
+          >
+            .pacman
+          </a>
+          <a
+            href="https://snapcraft.io/weektodo"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="download-link px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change font-label text-label-lg"
+          >
+            Snap
+          </a>
+          <a
+            href="https://github.com/manuelernestog/weektodo/releases/download/v3.0.0/WeekToDo-3.0.0.AppImage"
+            class="download-link px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change font-label text-label-lg"
+          >
+            AppImage
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="max-w-6xl mx-auto border-x border-t border-light-outline-variant p-gutter-lg text-center">
+      <a
+        href="https://github.com/manuelernestog/weektodo/releases"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="font-body text-body-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change"
+      >
+        {t("download.get_old_versions")} <span class="font-semibold text-light-on-surface underline">GitHub Releases</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- Native HTML dialog for "Pay what you can" -->
+  <dialog
+    id="download-support-dialog"
+    class="m-auto w-[min(92vw,680px)] rounded-xl border border-light-outline-variant bg-light-surface-container-lowest p-0 shadow-2xl backdrop:bg-black/45"
+  >
+    <div class="p-gutter-lg border-b border-light-outline-variant flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="material-symbols-outlined text-title-lg text-light-secondary" aria-hidden="true">favorite</span>
+        <h3 class="font-headline text-title-lg text-light-on-surface">{t("download.pwyc")}</h3>
+      </div>
+      <button
+        type="button"
+        id="close-support-dialog"
+        class="w-8 h-8 rounded-full border border-light-outline-variant flex items-center justify-center text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low cursor-pointer"
+        aria-label="Close"
+      >
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">close</span>
+      </button>
+    </div>
+    <div class="p-gutter-lg flex flex-col gap-gutter-md">
+      <p class="font-body text-body-md text-light-on-surface-variant text-center">
+        {t("download.support_form_desc")}
+      </p>
+      <iframe
+        id="kofiframe"
+        data-src="https://ko-fi.com/weektodo/?hidefeed=true&widget=true&embed=true&preview=true"
+        class="w-full border-0 rounded-md"
+        height="620"
+        title="Support WeekToDo on Ko-fi"
+      ></iframe>
+    </div>
+  </dialog>
+</BaseLayout>
+
+<script>
+  const dialog = document.getElementById("download-support-dialog") as HTMLDialogElement | null;
+  const closeBtn = document.getElementById("close-support-dialog");
+  const kofiFrame = document.getElementById("kofiframe") as HTMLIFrameElement | null;
+
+  document.querySelectorAll<HTMLAnchorElement>(".download-link").forEach((link) => {
+    link.addEventListener("click", () => {
+      if (kofiFrame && !kofiFrame.src) {
+        const src = kofiFrame.getAttribute("data-src");
+        if (src) kofiFrame.src = src;
+      }
+      dialog?.showModal();
+    });
+  });
+
+  closeBtn?.addEventListener("click", () => dialog?.close());
+
+  dialog?.addEventListener("click", (event) => {
+    if (event.target === dialog) {
+      dialog.close();
+    }
+  });
+</script>

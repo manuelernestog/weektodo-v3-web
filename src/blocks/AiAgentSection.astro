@@ -1,0 +1,88 @@
+---
+import { DEFAULT_LOCALE, useTranslations } from "../i18n/utils";
+
+export interface Props {
+  lang?: string;
+}
+
+const { lang = DEFAULT_LOCALE } = Astro.props;
+const { t } = useTranslations(lang);
+---
+
+<section id="ai" class="border-b border-light-outline-variant bg-light-surface">
+  <div class="max-w-6xl mx-auto border-x border-light-outline-variant px-gutter-lg py-12 md:px-10 md:py-16 lg:px-12 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl lg:gap-12 items-center">
+    <div class="lg:col-span-5 flex flex-col gap-gutter-md reveal-on-scroll">
+      <span class="font-label text-label-sm font-semibold text-light-primary">{t("v3.ai.eyebrow")}</span>
+      <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
+        {t("v3.ai.title")}
+      </h2>
+      <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+        {t("v3.ai.desc")}
+      </p>
+      <div class="flex flex-wrap gap-gutter-xs">
+        <span class="px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-sm">
+          Gemini
+        </span>
+        <span class="px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-sm">
+          Claude
+        </span>
+        <span class="px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-sm">
+          OpenAI
+        </span>
+        <span class="px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">
+          LM Studio
+        </span>
+        <span class="px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">
+          Ollama
+        </span>
+      </div>
+    </div>
+
+    <div data-ai-card class="lg:col-span-7 rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg shadow-sm flex flex-col gap-gutter-md reveal-on-scroll reveal-on-scroll-delay transition-transform duration-300 ease-out hover:-translate-y-0.5">
+      <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-md text-light-primary ai-sparkle-pulse" aria-hidden="true">auto_awesome</span>
+          <span class="font-title text-title-md text-light-on-surface">{t("v3.ai.card_title")}</span>
+        </div>
+        <span class="font-label text-label-sm text-light-primary">{t("v3.ai.card_tag")}</span>
+      </div>
+      <div class="rounded-md bg-light-surface-container-low p-gutter-md font-body text-body-md text-light-on-surface">
+        {t("v3.ai.prompt")}<span class="cursor-blink font-normal ml-0.5" aria-hidden="true">|</span>
+      </div>
+      <div class="flex flex-col gap-gutter-xs">
+        <div data-ai-diff="1" class="ai-diff-row flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm border border-light-outline-variant bg-light-surface font-label text-label-sm tabular-nums hover:bg-light-surface-container-low">
+          <span>{t("v3.ai.diff1")}</span>
+          <span class="text-light-primary font-medium shrink-0">{t("v3.ai.applied")}</span>
+        </div>
+        <div data-ai-diff="2" class="ai-diff-row flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm border border-light-outline-variant bg-light-surface font-label text-label-sm tabular-nums hover:bg-light-surface-container-low">
+          <span>{t("v3.ai.diff2")}</span>
+          <span class="text-light-primary font-medium shrink-0">{t("v3.ai.applied")}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const aiCard = document.querySelector<HTMLElement>("[data-ai-card]");
+  if (aiCard && window.matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+    aiCard.classList.add("ai-diff-init");
+    const diff1 = aiCard.querySelector<HTMLElement>('[data-ai-diff="1"]');
+    const diff2 = aiCard.querySelector<HTMLElement>('[data-ai-diff="2"]');
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setTimeout(() => diff1?.classList.add("is-applied"), 250);
+            setTimeout(() => diff2?.classList.add("is-applied"), 650);
+            observer.disconnect();
+          }
+        }
+      },
+      { threshold: 0.35 }
+    );
+
+    observer.observe(aiCard);
+  }
+</script>

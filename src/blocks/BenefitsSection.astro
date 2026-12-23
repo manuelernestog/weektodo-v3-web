@@ -1,0 +1,49 @@
+---
+import { DEFAULT_LOCALE, useTranslations } from "../i18n/utils";
+
+export interface Props {
+  lang?: string;
+}
+
+const { lang = DEFAULT_LOCALE } = Astro.props;
+const { t } = useTranslations(lang);
+---
+
+<section id="benefits" class="border-b border-light-outline-variant bg-light-surface">
+  <div class="max-w-6xl mx-auto border-x border-light-outline-variant">
+    <div class="px-gutter-lg py-12 md:px-10 md:py-16 lg:px-12 border-b border-light-outline-variant flex flex-col md:flex-row md:items-end justify-between gap-gutter-md reveal-on-scroll">
+      <div class="flex flex-col gap-gutter-xs max-w-xl">
+        <span class="font-label text-label-sm font-semibold text-light-primary">{t("v3.benefits.eyebrow")}</span>
+        <h2 class="font-headline text-headline-md text-light-on-surface text-balance">
+          {t("v3.benefits.title")}
+        </h2>
+      </div>
+      <p class="font-body text-body-md text-light-on-surface-variant max-w-md">
+        {t("v3.benefits.desc")}
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-light-outline-variant reveal-on-scroll reveal-on-scroll-delay">
+      <div class="p-gutter-xl lg:p-10 flex flex-col gap-gutter-sm transition-colors duration-state-change hover:bg-light-surface-container-lowest">
+        <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">bolt</span>
+        <h3 class="font-title text-title-md text-light-on-surface">{t("v3.benefits.b1_title")}</h3>
+        <p class="font-body text-body-md text-light-on-surface-variant">{t("v3.benefits.b1_desc")}</p>
+      </div>
+      <div class="p-gutter-xl lg:p-10 flex flex-col gap-gutter-sm transition-colors duration-state-change hover:bg-light-surface-container-lowest">
+        <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">tune</span>
+        <h3 class="font-title text-title-md text-light-on-surface">{t("v3.benefits.b2_title")}</h3>
+        <p class="font-body text-body-md text-light-on-surface-variant">{t("v3.benefits.b2_desc")}</p>
+      </div>
+      <div class="p-gutter-xl lg:p-10 flex flex-col gap-gutter-sm transition-colors duration-state-change hover:bg-light-surface-container-lowest">
+        <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">contrast</span>
+        <h3 class="font-title text-title-md text-light-on-surface">{t("v3.benefits.b3_title")}</h3>
+        <p class="font-body text-body-md text-light-on-surface-variant">{t("v3.benefits.b3_desc")}</p>
+      </div>
+      <div class="p-gutter-xl lg:p-10 flex flex-col gap-gutter-sm transition-colors duration-state-change hover:bg-light-surface-container-lowest">
+        <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">shield</span>
+        <h3 class="font-title text-title-md text-light-on-surface">{t("v3.benefits.b4_title")}</h3>
+        <p class="font-body text-body-md text-light-on-surface-variant">{t("v3.benefits.b4_desc")}</p>
+      </div>
+    </div>
+  </div>
+</section>

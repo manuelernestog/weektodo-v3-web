@@ -1,0 +1,210 @@
+---
+import { DEFAULT_LOCALE, useTranslations } from "../i18n/utils";
+
+export interface Props {
+  lang?: string;
+}
+
+const { lang = DEFAULT_LOCALE } = Astro.props;
+const { t } = useTranslations(lang);
+---
+
+<section id="workflow" class="relative z-10 border-b border-light-outline-variant bg-light-surface-container-lowest">
+  <div class="max-w-6xl mx-auto border-x border-light-outline-variant grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-light-outline-variant">
+    <div class="lg:col-span-5 px-gutter-lg py-12 md:px-10 md:py-16 lg:px-12 lg:py-20 flex flex-col justify-between gap-gutter-xl reveal-on-scroll">
+      <div class="flex flex-col gap-gutter-sm">
+        <span class="font-label text-label-sm font-semibold text-light-primary">{t("v3.workflow.eyebrow")}</span>
+        <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
+          {t("v3.workflow.title")}
+        </h2>
+        <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+          {t("v3.workflow.desc")}
+        </p>
+      </div>
+
+      <div class="flex flex-col gap-gutter-xs" role="tablist" aria-label="Workflow modes">
+        <button
+          type="button"
+          role="tab"
+          aria-selected="true"
+          aria-controls="flow-panel-lists"
+          data-flow-tab="lists"
+          class="w-full text-left px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between transition-colors duration-state-change cursor-pointer"
+        >
+          <span class="font-title text-title-md text-light-on-surface">{t("v3.workflow.tab1_title")}</span>
+          <span class="font-label text-label-sm text-light-primary" data-flow-tag>{t("v3.workflow.tab1_tag")}</span>
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected="false"
+          aria-controls="flow-panel-blocks"
+          data-flow-tab="blocks"
+          class="w-full text-left px-gutter-md py-gutter-sm rounded-md border border-transparent hover:bg-light-surface flex items-center justify-between transition-colors duration-state-change cursor-pointer"
+        >
+          <span class="font-title text-title-md text-light-on-surface-variant">{t("v3.workflow.tab2_title")}</span>
+          <span class="font-label text-label-sm text-light-outline">{t("v3.workflow.tab2_tag")}</span>
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected="false"
+          aria-controls="flow-panel-boards"
+          data-flow-tab="boards"
+          class="w-full text-left px-gutter-md py-gutter-sm rounded-md border border-transparent hover:bg-light-surface flex items-center justify-between transition-colors duration-state-change cursor-pointer"
+        >
+          <span class="font-title text-title-md text-light-on-surface-variant">{t("v3.workflow.tab3_title")}</span>
+          <span class="font-label text-label-sm text-light-outline">{t("v3.workflow.tab3_tag")}</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="lg:col-span-7 px-gutter-lg py-12 md:px-10 md:py-16 lg:px-12 lg:py-20 bg-light-surface flex items-center justify-center">
+      <!-- Panel: Lists -->
+      <div
+        id="flow-panel-lists"
+        role="tabpanel"
+        class="reveal-on-scroll reveal-on-scroll-delay panel-enter w-full max-w-lg rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg shadow-sm flex flex-col gap-gutter-sm transition-transform duration-300 ease-out hover:-translate-y-0.5"
+      >
+        <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-sm">
+          <span class="font-title text-title-md text-light-on-surface">Monday · 7 Dec</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-flow-counter>0 / 3 done</span>
+        </div>
+        <div class="task-row flex items-center justify-between py-gutter-xs border-b border-light-outline-variant" data-flow-task="1">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="task-icon-unchecked material-symbols-outlined text-body-md text-light-outline" aria-hidden="true">radio_button_unchecked</span>
+            <span class="task-icon-checked material-symbols-outlined text-body-md text-light-primary" aria-hidden="true">check_circle</span>
+            <span class="task-strike-text font-body text-body-md text-light-on-surface">Review product roadmap</span>
+          </div>
+          <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums">08:30</span>
+        </div>
+        <div class="task-row flex items-center justify-between py-gutter-xs border-b border-light-outline-variant" data-flow-task="2">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="task-icon-unchecked material-symbols-outlined text-body-md text-light-outline" aria-hidden="true">radio_button_unchecked</span>
+            <span class="task-icon-checked material-symbols-outlined text-body-md text-light-primary" aria-hidden="true">check_circle</span>
+            <span class="task-strike-text font-body text-body-md text-light-on-surface">Prepare v3.0 release notes</span>
+          </div>
+          <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums">09:00</span>
+        </div>
+        <div class="flex items-center justify-between py-gutter-xs">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-body-md text-light-outline" aria-hidden="true">radio_button_unchecked</span>
+            <span class="font-body text-body-md text-light-on-surface">Design sync with team</span>
+          </div>
+          <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums">14:30</span>
+        </div>
+      </div>
+
+      <!-- Panel: Blocks -->
+      <div
+        id="flow-panel-blocks"
+        role="tabpanel"
+        class="hidden panel-enter w-full max-w-lg rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg shadow-sm flex flex-col gap-gutter-sm transition-transform duration-300 ease-out hover:-translate-y-0.5"
+      >
+        <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-sm">
+          <span class="font-title text-title-md text-light-on-surface">Hourly Schedule</span>
+          <span class="font-label text-label-sm text-light-primary tabular-nums">GMT-4</span>
+        </div>
+        <div class="flex items-start gap-gutter-md">
+          <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums pt-gutter-xs">08:00</span>
+          <div class="flex-1 rounded-md border border-light-outline-variant bg-light-surface-container-low p-gutter-sm flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-lg text-light-on-surface">Deep work: Core architecture</span>
+            <span class="font-label text-label-sm text-light-primary tabular-nums">08:00 – 10:30 · Task</span>
+          </div>
+        </div>
+        <div class="flex items-start gap-gutter-md">
+          <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums pt-gutter-xs">11:00</span>
+          <div class="flex-1 rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-sm flex items-center justify-between">
+            <span class="font-label text-label-lg text-light-on-surface">Weekly team standup</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums">11:00 – 11:30 · Event</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel: Boards -->
+      <div id="flow-panel-boards" role="tabpanel" class="hidden panel-enter w-full max-w-lg grid grid-cols-2 gap-gutter-md">
+        <div class="rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md shadow-sm flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-xs">
+            <span class="font-title text-title-md text-light-on-surface">Work</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums">2/4</span>
+          </div>
+          <span class="font-body text-body-md text-light-on-surface">Ship native builds</span>
+          <span class="font-body text-body-md text-light-on-surface-variant">Update docs</span>
+        </div>
+        <div class="rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md shadow-sm flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-xs">
+            <span class="font-title text-title-md text-light-on-surface">Personal</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums">1/2</span>
+          </div>
+          <span class="font-body text-body-md text-light-on-surface">Morning run</span>
+          <span class="font-body text-body-md text-light-on-surface-variant">Read 20 pages</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const flowTabs = document.querySelectorAll<HTMLButtonElement>("[data-flow-tab]");
+  const flowPanels: Record<string, HTMLElement | null> = {
+    lists: document.getElementById("flow-panel-lists"),
+    blocks: document.getElementById("flow-panel-blocks"),
+    boards: document.getElementById("flow-panel-boards"),
+  };
+
+  flowTabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const target = tab.getAttribute("data-flow-tab");
+      if (!target) return;
+
+      flowTabs.forEach((t) => {
+        const isActive = t === tab;
+        t.setAttribute("aria-selected", isActive ? "true" : "false");
+        t.classList.toggle("bg-light-surface-container-low", isActive);
+        t.classList.toggle("border-light-outline-variant", isActive);
+        t.classList.toggle("border-transparent", !isActive);
+      });
+
+      Object.entries(flowPanels).forEach(([key, panel]) => {
+        if (!panel) return;
+        const isHidden = key !== target;
+        panel.classList.toggle("hidden", isHidden);
+        if (!isHidden) {
+          panel.classList.remove("panel-enter");
+          void panel.offsetWidth;
+          panel.classList.add("panel-enter");
+        }
+      });
+    });
+  });
+  const listsPanel = flowPanels.lists;
+  if (listsPanel) {
+    const task1 = listsPanel.querySelector<HTMLElement>('[data-flow-task="1"]');
+    const task2 = listsPanel.querySelector<HTMLElement>('[data-flow-task="2"]');
+    const counter = listsPanel.querySelector<HTMLElement>("[data-flow-counter]");
+
+    if (window.matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              setTimeout(() => {
+                task1?.classList.add("is-checked");
+                if (counter) counter.textContent = "1 / 3 done";
+              }, 300);
+              setTimeout(() => {
+                task2?.classList.add("is-checked");
+                if (counter) counter.textContent = "2 / 3 done";
+              }, 950);
+              observer.disconnect();
+            }
+          }
+        },
+        { threshold: 0.35 }
+      );
+      observer.observe(listsPanel);
+    } else if (counter) {
+      counter.textContent = "2 / 3 done";
+    }
+  }
+</script>

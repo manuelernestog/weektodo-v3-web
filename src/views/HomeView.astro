@@ -1,0 +1,48 @@
+---
+import BaseLayout from "../layout/BaseLayout.astro";
+import HeroV3 from "../blocks/HeroV3.astro";
+import WorkflowSection from "../blocks/WorkflowSection.astro";
+import TasksPrintSection from "../blocks/TasksPrintSection.astro";
+import AiAgentSection from "../blocks/AiAgentSection.astro";
+import SyncSection from "../blocks/SyncSection.astro";
+import BenefitsSection from "../blocks/BenefitsSection.astro";
+import { DEFAULT_LOCALE, useTranslations } from "../i18n/utils";
+
+export interface Props {
+  lang?: string;
+}
+
+const { lang = DEFAULT_LOCALE } = Astro.props;
+const { t } = useTranslations(lang);
+---
+
+<BaseLayout title={t("site.title")} description={t("site.description")} lang={lang} schemaType="software">
+  <HeroV3 lang={lang} />
+  <WorkflowSection lang={lang} />
+  <TasksPrintSection lang={lang} />
+  <AiAgentSection lang={lang} />
+  <SyncSection lang={lang} />
+  <BenefitsSection lang={lang} />
+</BaseLayout>
+
+<script>
+  if (
+    !CSS.supports("(animation-timeline: view()) and (animation-range: entry)") &&
+    window.matchMedia("(prefers-reduced-motion: no-preference)").matches
+  ) {
+    document.documentElement.classList.add("reveal-init");
+    const targets = document.querySelectorAll<HTMLElement>(".reveal-on-scroll");
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        }
+      },
+      { threshold: 0.12 }
+    );
+    targets.forEach((el) => observer.observe(el));
+  }
+</script>

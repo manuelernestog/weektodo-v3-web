@@ -1,0 +1,116 @@
+---
+import "../styles/global.css";
+import BaseHead from "../components/BaseHead.astro";
+import NavBar from "../components/NavBar.astro";
+import Footer from "../components/Footer.astro";
+import { DEFAULT_LOCALE } from "../i18n/utils";
+
+export interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  lang?: string;
+  noindex?: boolean;
+  ogType?: "website" | "article";
+  publishedTime?: string;
+  schemaType?: "software" | "webpage" | "none";
+  customSchema?: Record<string, unknown>;
+}
+
+const {
+  title,
+  description,
+  image,
+  lang = DEFAULT_LOCALE,
+  noindex = false,
+  ogType = "website",
+  publishedTime,
+  schemaType = "webpage",
+  customSchema,
+} = Astro.props;
+
+const siteOrigin = Astro.site?.toString().replace(/\/$/, "") ?? "https://weektodo.me";
+const ensureTrailingSlash = (p: string) => (p.endsWith("/") ? p : `${p}/`);
+const canonicalUrl = new URL(ensureTrailingSlash(Astro.url.pathname), siteOrigin).toString();
+
+let schema: Record<string, unknown> | null = null;
+
+if (!noindex && schemaType !== "none") {
+  if (customSchema) {
+    schema = customSchema;
+  } else if (schemaType === "software") {
+    schema = {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      name: "WeekToDo",
+      applicationCategory: "ProductivityApplication",
+      operatingSystem: "macOS, Windows, Linux",
+      softwareVersion: "3.0.0",
+      description,
+      url: canonicalUrl,
+      inLanguage: lang,
+      license: "https://www.gnu.org/licenses/gpl-3.0.en.html",
+      screenshot: `${siteOrigin}/img/v3/preview-list-light.webp`,
+      image: `${siteOrigin}/weektodo_social_img.webp`,
+      author: {
+        "@type": "Person",
+        name: "Manuel Ernesto Garcia",
+      },
+      offers: {
+        "@type": "Offer",
+        price: "0",
+        priceCurrency: "USD",
+      },
+    };
+  } else {
+    schema = {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      name: title,
+      description,
+      url: canonicalUrl,
+      inLanguage: lang,
+      isPartOf: {
+        "@type": "WebSite",
+        name: "WeekToDo",
+        url: siteOrigin,
+      },
+    };
+  }
+}
+---
+
+<!DOCTYPE html>
+<html lang={lang}>
+  <head>
+    <script is:inline>
+      (function () {
+        try {
+          var theme = localStorage.getItem("theme") || "system";
+          var isDark =
+            theme === "dark" || (theme === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+          document.documentElement.classList.toggle("dark", isDark);
+        } catch (e) {}
+      })();
+    </script>
+    <BaseHead
+      title={title}
+      description={description}
+      image={image}
+      lang={lang}
+      noindex={noindex}
+      ogType={ogType}
+      publishedTime={publishedTime}
+    />
+    {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
+  </head>
+  <body class="bg-light-surface-container-lowest text-light-on-surface font-body antialiased">
+    <div class="min-h-screen flex flex-col">
+      <NavBar lang={lang} />
+      <main class="flex-1">
+        <slot />
+      </main>
+      <Footer lang={lang} />
+    </div>
+  </body>
+</html>

@@ -1,0 +1,60 @@
+---
+import BaseLayout from "../layout/BaseLayout.astro";
+import { DEFAULT_LOCALE, localizePath, useTranslations } from "../i18n/utils";
+
+export interface Props {
+  lang?: string;
+}
+
+const { lang = DEFAULT_LOCALE } = Astro.props;
+const { t } = useTranslations(lang);
+const sponsorHref = localizePath("/sponsor-us", lang);
+---
+
+<BaseLayout title={`${t("ui.support_us")} | WeekToDo`} description={t("support_us.description")} lang={lang}>
+  <section class="paper-ruled-bg border-b border-light-outline-variant py-section">
+    <div class="max-w-6xl mx-auto px-page-margin flex flex-col items-center text-center gap-gutter-sm">
+      <div class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface-container-lowest">
+        <span class="material-symbols-outlined text-body-md text-light-secondary" aria-hidden="true">favorite</span>
+        <span class="font-label text-label-sm text-light-on-surface-variant">{t("support_us.donation_methods")}</span>
+      </div>
+      <h1 class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">
+        {t("support_us.support_weektodo")}
+      </h1>
+      <p class="font-body text-body-lg text-light-on-surface-variant max-w-2xl text-pretty">
+        {t("support_us.support_us_description")}
+      </p>
+    </div>
+  </section>
+
+  <section class="border-b border-light-outline-variant bg-light-surface-container-lowest">
+    <div class="max-w-6xl mx-auto border-x border-light-outline-variant p-gutter-xl flex flex-col gap-gutter-xl">
+      <div class="rounded-xl border border-light-outline-variant bg-light-surface p-gutter-md overflow-hidden">
+        <iframe
+          id="kofiframe"
+          src="https://ko-fi.com/weektodo/?hidefeed=true&widget=true&embed=true&preview=true"
+          class="w-full border-0 rounded-md"
+          height="650"
+          title="Support WeekToDo on Ko-fi"
+        ></iframe>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-gutter-sm">
+        <a
+          href={sponsorHref}
+          class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change font-label text-label-lg"
+        >
+          <span>{t("support_us.sponsor_us")}</span>
+        </a>
+        <a
+          href="https://github.com/manuelernestog/weektodo"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change font-label text-label-lg"
+        >
+          <span>{t("support_us.development")}</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

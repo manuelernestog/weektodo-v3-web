@@ -1,0 +1,80 @@
+---
+import { DEFAULT_LOCALE, localizePath, useTranslations } from "../i18n/utils";
+import sponsors from "../data/sponsors.json";
+
+export interface Props {
+  lang?: string;
+}
+
+const { lang = DEFAULT_LOCALE } = Astro.props;
+const { t } = useTranslations(lang);
+const sponsorHref = localizePath("/sponsor-us", lang);
+---
+
+<section id="sponsors" class="border-b border-light-outline-variant bg-light-surface-container-lowest">
+  <div class="max-w-6xl mx-auto border-x border-light-outline-variant p-gutter-xl flex flex-col gap-gutter-xl">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+      <div class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-sm text-light-secondary">{t("home.thanks_for_support")}</span>
+        <h2 class="font-headline text-headline-md text-light-on-surface">{t("home.our_sponsors")}</h2>
+      </div>
+      <a
+        href={sponsorHref}
+        class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change w-fit"
+      >
+        <span class="material-symbols-outlined text-body-md text-light-secondary" aria-hidden="true">favorite</span>
+        <span class="font-label text-label-lg">{t("home.become_sponsor")}</span>
+      </a>
+    </div>
+
+    {
+      sponsors.diamond && sponsors.diamond.length > 0 && (
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-md">
+          {sponsors.diamond.map((sponsor) => (
+            <a
+              href={sponsor.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              title={sponsor.message}
+              class="rounded-lg border border-light-outline-variant bg-light-surface p-gutter-md flex items-center justify-center hover:border-light-outline transition-colors duration-state-change"
+            >
+              <img
+                width="256"
+                height="145"
+                class="w-full max-w-[260px] h-auto rounded-sm object-contain"
+                alt={sponsor.name}
+                src={sponsor.webImg}
+                loading="lazy"
+              />
+            </a>
+          ))}
+        </div>
+      )
+    }
+
+    {
+      sponsors.bronze && sponsors.bronze.length > 0 && (
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-gutter-md">
+          {sponsors.bronze.map((sponsor) => (
+            <a
+              href={sponsor.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              title={sponsor.message}
+              class="rounded-md border border-light-outline-variant bg-light-surface p-gutter-sm flex items-center justify-center hover:border-light-outline transition-colors duration-state-change"
+            >
+              <img
+                width="256"
+                height="145"
+                class="w-full h-auto rounded-sm object-contain"
+                alt={sponsor.name}
+                src={sponsor.webImg}
+                loading="lazy"
+              />
+            </a>
+          ))}
+        </div>
+      )
+    }
+  </div>
+</section>

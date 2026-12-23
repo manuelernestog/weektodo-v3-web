@@ -1,0 +1,180 @@
+---
+import { DEFAULT_LOCALE, localizePath, useTranslations } from "../i18n/utils";
+
+export interface Props {
+  lang?: string;
+}
+
+const { lang = DEFAULT_LOCALE } = Astro.props;
+const { t } = useTranslations(lang);
+
+const homeHref = localizePath("/", lang);
+const downloadHref = localizePath("/download", lang);
+const sponsorHref = localizePath("/sponsor-us", lang);
+const supportHref = localizePath("/support-us", lang);
+---
+
+<footer class="bg-light-surface-container-lowest border-t border-light-outline-variant">
+  <div class="max-w-6xl mx-auto border-x border-light-outline-variant px-gutter-xl py-section grid grid-cols-1 md:grid-cols-12 gap-gutter-xl">
+    <div class="md:col-span-4 flex flex-col gap-gutter-md">
+      <a href={homeHref} class="flex items-center gap-gutter-sm w-fit">
+        <img src="/logo.png" alt="" width="32" height="32" class="w-8 h-8 shrink-0" aria-hidden="true" />
+        <span class="font-headline text-title-lg text-light-on-surface">WeekToDo</span>
+      </a>
+      <p class="font-body text-body-md text-light-on-surface-variant max-w-xs">
+        {t("footer.desc")}
+      </p>
+    </div>
+
+    <div class="md:col-span-2 flex flex-col gap-gutter-sm">
+      <span class="font-label text-label-sm text-light-on-surface">{t("v3.footer.product")}</span>
+      <a href={downloadHref} class="font-body text-body-md text-light-on-surface-variant hover:text-light-on-surface">
+        {t("footer.download")}
+      </a>
+      <a href={`${homeHref}#workflow`} class="font-body text-body-md text-light-on-surface-variant hover:text-light-on-surface">
+        {t("nav.workflow")}
+      </a>
+      <a href={`${homeHref}#ai`} class="font-body text-body-md text-light-on-surface-variant hover:text-light-on-surface">
+        {t("nav.ai_agent")}
+      </a>
+      <a href="/blog/1" class="font-body text-body-md text-light-on-surface-variant hover:text-light-on-surface">
+        {t("ui.blog")}
+      </a>
+      <a href="/changelog" class="font-body text-body-md text-light-on-surface-variant hover:text-light-on-surface">
+        {t("footer.changelog")}
+      </a>
+    </div>
+
+    <div class="md:col-span-2 flex flex-col gap-gutter-sm">
+      <span class="font-label text-label-sm text-light-on-surface">{t("v3.footer.features")}</span>
+      <a href={`${homeHref}#tasks`} class="font-body text-body-md text-light-on-surface-variant hover:text-light-on-surface">
+        {t("v3.footer.time_blocks")}
+      </a>
+      <a href={`${homeHref}#tasks`} class="font-body text-body-md text-light-on-surface-variant hover:text-light-on-surface">
+        {t("v3.footer.print_module")}
+      </a>
+      <a href={`${homeHref}#sync`} class="font-body text-body-md text-light-on-surface-variant hover:text-light-on-surface">
+        {t("v3.footer.encrypted_sync")}
+      </a>
+      <a href={`${homeHref}#benefits`} class="font-body text-body-md text-light-on-surface-variant hover:text-light-on-surface">
+        {t("v3.footer.work_modes")}
+      </a>
+    </div>
+
+    <div class="md:col-span-2 flex flex-col gap-gutter-sm">
+      <span class="font-label text-label-sm text-light-on-surface">{t("v3.footer.community")}</span>
+      <a
+        href="https://github.com/manuelernestog/weektodo"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="font-body text-body-md text-light-on-surface-variant hover:text-light-on-surface"
+      >
+        GitHub
+      </a>
+      <a href={sponsorHref} class="font-body text-body-md text-light-on-surface-variant hover:text-light-on-surface">
+        {t("footer.sponsor_us")}
+      </a>
+      <a href={supportHref} class="font-body text-body-md text-light-on-surface-variant hover:text-light-on-surface">
+        {t("ui.support_us")}
+      </a>
+      <a
+        href="https://github.com/manuelernestog/weektodo/issues/new"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="font-body text-body-md text-light-on-surface-variant hover:text-light-on-surface"
+      >
+        {t("footer.bug_report")}
+      </a>
+      <a href="/about" class="font-body text-body-md text-light-on-surface-variant hover:text-light-on-surface">
+        {t("footer.about")}
+      </a>
+    </div>
+
+    <div class="md:col-span-2 flex flex-col gap-gutter-sm">
+      <span class="font-label text-label-sm text-light-on-surface">{t("v3.footer.legal")}</span>
+      <a href="/license" class="font-body text-body-md text-light-on-surface-variant hover:text-light-on-surface">
+        {t("footer.license")}
+      </a>
+      <a href="/privacy-statement" class="font-body text-body-md text-light-on-surface-variant hover:text-light-on-surface">
+        {t("footer.privacy_statement")}
+      </a>
+    </div>
+  </div>
+
+  <div class="border-t border-light-outline-variant">
+    <div class="max-w-6xl mx-auto border-x border-light-outline-variant px-gutter-xl py-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+      <span class="font-label text-label-sm text-light-on-surface-variant">
+        <a
+          href="https://manuelernestog.github.io"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hover:text-light-on-surface transition-colors duration-state-change"
+        >
+          {t("v3.footer.made_by")}
+        </a>
+      </span>
+
+      <div class="flex flex-wrap items-center justify-center gap-gutter-md">
+        <button
+          type="button"
+          data-theme-toggle
+          aria-label="Toggle color theme"
+          class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change font-label text-label-sm cursor-pointer"
+        >
+          <span class="material-symbols-outlined text-body-md" data-theme-icon aria-hidden="true">dark_mode</span>
+          <span data-theme-label>Dark</span>
+        </button>
+
+        <span class="font-label text-label-sm text-light-on-surface-variant">{t("v3.footer.license_note")}</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const themeToggle = document.querySelector<HTMLButtonElement>("[data-theme-toggle]");
+  const themeIcon = document.querySelector<HTMLElement>("[data-theme-icon]");
+  const themeLabel = document.querySelector<HTMLElement>("[data-theme-label]");
+  const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
+
+  function syncThemeUI(isDark: boolean) {
+    document.documentElement.classList.toggle("dark", isDark);
+    if (themeIcon) themeIcon.textContent = isDark ? "light_mode" : "dark_mode";
+    if (themeLabel) themeLabel.textContent = isDark ? "Light" : "Dark";
+    themeToggle?.setAttribute("aria-pressed", isDark ? "true" : "false");
+  }
+
+  function resolveInitialDark(): boolean {
+    try {
+      const stored = localStorage.getItem("theme");
+      if (stored === "dark") return true;
+      if (stored === "light") return false;
+    } catch {
+      // ignore
+    }
+    return mediaQuery.matches;
+  }
+
+  syncThemeUI(resolveInitialDark());
+
+  themeToggle?.addEventListener("click", () => {
+    const nextDark = !document.documentElement.classList.contains("dark");
+    try {
+      localStorage.setItem("theme", nextDark ? "dark" : "light");
+    } catch {
+      // ignore
+    }
+    syncThemeUI(nextDark);
+  });
+
+  mediaQuery.addEventListener("change", (e) => {
+    try {
+      const stored = localStorage.getItem("theme");
+      if (!stored || stored === "system") {
+        syncThemeUI(e.matches);
+      }
+    } catch {
+      syncThemeUI(e.matches);
+    }
+  });
+</script>

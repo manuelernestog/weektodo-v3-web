@@ -1,0 +1,35 @@
+---
+import BaseLayout from "../layout/BaseLayout.astro";
+import { DEFAULT_LOCALE, localizePath, useTranslations } from "../i18n/utils";
+
+export interface Props {
+  lang?: string;
+}
+
+const { lang = DEFAULT_LOCALE } = Astro.props;
+const { t } = useTranslations(lang);
+const homeHref = localizePath("/", lang);
+---
+
+<BaseLayout title={`${t("404.title")} | WeekToDo`} description={t("404.description")} lang={lang} noindex={true}>
+  <section class="paper-ruled-bg border-b border-light-outline-variant py-section">
+    <div class="max-w-4xl mx-auto px-page-margin py-gutter-xl flex flex-col items-center text-center gap-gutter-md">
+      <span class="px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-sm text-light-secondary tabular-nums">
+        404
+      </span>
+      <h1 class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface">
+        {t("404.title")}
+      </h1>
+      <p class="font-body text-body-lg text-light-on-surface-variant max-w-md">
+        {t("404.description")}
+      </p>
+      <a
+        href={homeHref}
+        class="mt-gutter-sm inline-flex items-center gap-gutter-xs px-gutter-xl py-gutter-sm rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change font-label text-label-lg"
+      >
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_back</span>
+        <span>WeekToDo</span>
+      </a>
+    </div>
+  </section>
+</BaseLayout>

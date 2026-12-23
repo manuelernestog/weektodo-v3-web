@@ -1,0 +1,91 @@
+---
+import type { GetStaticPaths } from "astro";
+import BaseLayout from "../../layout/BaseLayout.astro";
+import BlogCard from "../../components/blogCard.astro";
+import { useTranslations } from "../../i18n/utils";
+
+interface BlogPost {
+  url: string;
+  frontmatter: {
+    title: string;
+    description?: string;
+    pubDate: string;
+    heroImage?: string;
+  };
+}
+
+export const getStaticPaths: GetStaticPaths = async ({ paginate }) => {
+  const modules = import.meta.glob<BlogPost>("./*.{md,mdx}", { eager: true });
+  const posts = Object.values(modules).sort(
+    (a, b) => new Date(b.frontmatter.pubDate).valueOf() - new Date(a.frontmatter.pubDate).valueOf()
+  );
+  return paginate(posts, { pageSize: 12 });
+};
+
+const { page } = Astro.props;
+const { t } = useTranslations("en");
+---
+
+<BaseLayout title={t("blog.title")} description={t("blog.desc")} lang="en">
+  <section class="paper-ruled-bg border-b border-light-outline-variant py-section">
+    <div class="max-w-6xl mx-auto px-page-margin flex flex-col items-center text-center gap-gutter-sm">
+      <div class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface-container-lowest">
+        <span class="w-2 h-2 rounded-full bg-light-secondary"></span>
+        <span class="font-label text-label-sm text-light-on-surface-variant">BLOG</span>
+      </div>
+      <h1 class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">
+        {t("blog.title")}
+      </h1>
+      <p class="font-body text-body-lg text-light-on-surface-variant max-w-2xl text-pretty">
+        {t("blog.desc")}
+      </p>
+    </div>
+  </section>
+
+  <section class="border-b border-light-outline-variant bg-light-surface-container-lowest">
+    <div class="max-w-6xl mx-auto border-x border-light-outline-variant p-gutter-xl flex flex-col gap-gutter-xl">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg">
+        {
+          page.data.map((post: BlogPost) => (
+            <BlogCard
+              title={post.frontmatter.title}
+              img={post.frontmatter.heroImage}
+              desc={post.frontmatter.description}
+              pubDate={post.frontmatter.pubDate}
+              url={post.url}
+            />
+          ))
+        }
+      </div>
+
+      {
+        (page.url.prev || page.url.next) && (
+          <div class="flex items-center justify-between pt-gutter-lg border-t border-light-outline-variant">
+            {page.url.prev ? (
+              <a
+                href={page.url.prev}
+                class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low font-label text-label-lg"
+              >
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_back</span>
+                <span>Recent posts</span>
+              </a>
+            ) : (
+              <div />
+            )}
+            {page.url.next ? (
+              <a
+                href={page.url.next}
+                class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low font-label text-label-lg"
+              >
+                <span>Older posts</span>
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            ) : (
+              <div />
+            )}
+          </div>
+        )
+      }
+    </div>
+  </section>
+</BaseLayout>
