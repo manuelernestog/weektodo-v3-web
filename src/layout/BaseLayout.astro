@@ -3,6 +3,7 @@ import "../styles/global.css";
 import BaseHead from "../components/BaseHead.astro";
 import NavBar from "../components/NavBar.astro";
 import Footer from "../components/Footer.astro";
+import V2MigrationModal from "../components/V2MigrationModal.astro";
 import { DEFAULT_LOCALE } from "../i18n/utils";
 
 export interface Props {
@@ -112,5 +113,6 @@ if (!noindex && schemaType !== "none") {
       </main>
       <Footer lang={lang} />
     </div>
+    <V2MigrationModal lang={lang} />
   </body>
 </html>

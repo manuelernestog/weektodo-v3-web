@@ -219,5 +219,15 @@
       "made_by": "制作: Manuel Ernesto Garcia",
       "license_note": "オープンソース · GPLv3ライセンス"
     }
+  },
+  "v2_migration": {
+    "badge": "重要なお知らせ · v2からv3へ",
+    "title": "WeekToDo v2から移行しますか？",
+    "description": "WeekToDo 3は完全に新しく作り直されたアプリです。v2のデータは自動的に移行されません。",
+    "step1": "アップデート前にWeekToDo v2からデータをエクスポートしてください。",
+    "step2": "WeekToDo 3を開き、バックアップファイルをインポートしてください。",
+    "cancel": "キャンセル",
+    "continue": "ダウンロードを続ける",
+    "got_it": "了解しました"
   }
 }

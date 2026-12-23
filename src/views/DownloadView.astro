@@ -46,6 +46,7 @@ const { t } = useTranslations(lang);
         <div class="flex flex-wrap gap-gutter-sm">
           <a
             href="https://github.com/manuelernestog/weektodo/releases/download/v3.0.0/WeekToDo.Setup.3.0.0.exe"
+            data-download-link
             class="download-link inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change font-label text-label-lg"
           >
             <span class="material-symbols-outlined text-body-md" aria-hidden="true">download</span>
@@ -85,6 +86,7 @@ const { t } = useTranslations(lang);
         <div class="flex flex-wrap gap-gutter-sm">
           <a
             href="https://github.com/manuelernestog/weektodo/releases/download/v3.0.0/WeekToDo-3.0.0.dmg"
+            data-download-link
             class="download-link inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change font-label text-label-lg"
           >
             <span class="material-symbols-outlined text-body-md" aria-hidden="true">download</span>
@@ -92,6 +94,7 @@ const { t } = useTranslations(lang);
           </a>
           <a
             href="https://github.com/manuelernestog/weektodo/releases/download/v3.0.0/WeekToDo-3.0.0.pkg"
+            data-download-link
             class="download-link inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change font-label text-label-lg"
           >
             <span>.pkg {t("download.installer")}</span>
@@ -112,18 +115,21 @@ const { t } = useTranslations(lang);
         <div class="flex flex-wrap gap-gutter-xs">
           <a
             href="https://github.com/manuelernestog/weektodo/releases/download/v3.0.0/WeekToDo_3.0.0_amd64.deb"
+            data-download-link
             class="download-link px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change font-label text-label-lg"
           >
             .deb
           </a>
           <a
             href="https://github.com/manuelernestog/weektodo/releases/download/v3.0.0/WeekToDo-3.0.0.x86_64.rpm"
+            data-download-link
             class="download-link px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change font-label text-label-lg"
           >
             .rpm
           </a>
           <a
             href="https://github.com/manuelernestog/weektodo/releases/download/v3.0.0/WeekToDo-3.0.0.pacman"
+            data-download-link
             class="download-link px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change font-label text-label-lg"
           >
             .pacman
@@ -132,12 +138,14 @@ const { t } = useTranslations(lang);
             href="https://snapcraft.io/weektodo"
             target="_blank"
             rel="noopener noreferrer"
+            data-download-link
             class="download-link px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change font-label text-label-lg"
           >
             Snap
           </a>
           <a
             href="https://github.com/manuelernestog/weektodo/releases/download/v3.0.0/WeekToDo-3.0.0.AppImage"
+            data-download-link
             class="download-link px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change font-label text-label-lg"
           >
             AppImage
@@ -157,61 +165,4 @@ const { t } = useTranslations(lang);
       </a>
     </div>
   </section>
-
-  <!-- Native HTML dialog for "Pay what you can" -->
-  <dialog
-    id="download-support-dialog"
-    class="m-auto w-[min(92vw,680px)] rounded-xl border border-light-outline-variant bg-light-surface-container-lowest p-0 shadow-2xl backdrop:bg-black/45"
-  >
-    <div class="p-gutter-lg border-b border-light-outline-variant flex items-center justify-between gap-gutter-md">
-      <div class="flex items-center gap-gutter-sm">
-        <span class="material-symbols-outlined text-title-lg text-light-secondary" aria-hidden="true">favorite</span>
-        <h3 class="font-headline text-title-lg text-light-on-surface">{t("download.pwyc")}</h3>
-      </div>
-      <button
-        type="button"
-        id="close-support-dialog"
-        class="w-8 h-8 rounded-full border border-light-outline-variant flex items-center justify-center text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low cursor-pointer"
-        aria-label="Close"
-      >
-        <span class="material-symbols-outlined text-body-md" aria-hidden="true">close</span>
-      </button>
-    </div>
-    <div class="p-gutter-lg flex flex-col gap-gutter-md">
-      <p class="font-body text-body-md text-light-on-surface-variant text-center">
-        {t("download.support_form_desc")}
-      </p>
-      <iframe
-        id="kofiframe"
-        data-src="https://ko-fi.com/weektodo/?hidefeed=true&widget=true&embed=true&preview=true"
-        class="w-full border-0 rounded-md"
-        height="620"
-        title="Support WeekToDo on Ko-fi"
-      ></iframe>
-    </div>
-  </dialog>
 </BaseLayout>
-
-<script>
-  const dialog = document.getElementById("download-support-dialog") as HTMLDialogElement | null;
-  const closeBtn = document.getElementById("close-support-dialog");
-  const kofiFrame = document.getElementById("kofiframe") as HTMLIFrameElement | null;
-
-  document.querySelectorAll<HTMLAnchorElement>(".download-link").forEach((link) => {
-    link.addEventListener("click", () => {
-      if (kofiFrame && !kofiFrame.src) {
-        const src = kofiFrame.getAttribute("data-src");
-        if (src) kofiFrame.src = src;
-      }
-      dialog?.showModal();
-    });
-  });
-
-  closeBtn?.addEventListener("click", () => dialog?.close());
-
-  dialog?.addEventListener("click", (event) => {
-    if (event.target === dialog) {
-      dialog.close();
-    }
-  });
-</script>

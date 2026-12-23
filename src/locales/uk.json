@@ -219,5 +219,15 @@
       "made_by": "Створив Manuel Ernesto Garcia",
       "license_note": "Open Source · Ліцензія GPLv3"
     }
+  },
+  "v2_migration": {
+    "badge": "Важливо · перехід з v2 на v3",
+    "title": "Переходите з WeekToDo v2?",
+    "description": "WeekToDo 3 — це повністю новий застосунок. Дані з версії 2 не переносяться автоматично.",
+    "step1": "Спершу експортуйте ваші дані з WeekToDo v2.",
+    "step2": "Відкрийте WeekToDo 3 та імпортуйте файл резервної копії.",
+    "cancel": "Скасувати",
+    "continue": "Продовжити завантаження",
+    "got_it": "Зрозуміло"
   }
 }

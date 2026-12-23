@@ -219,5 +219,15 @@
       "made_by": "Manuel Ernesto Garcia tarafından yapıldı",
       "license_note": "Açık Kaynak · GPLv3 Lisansı"
     }
+  },
+  "v2_migration": {
+    "badge": "Önemli Uyarı · v2’den v3’e",
+    "title": "WeekToDo v2’den mi geliyorsunuz?",
+    "description": "WeekToDo 3 tamamen yeni bir uygulamadır. 2. sürümdeki verileriniz otomatik olarak aktarılmaz.",
+    "step1": "Güncellemeden önce WeekToDo v2’den verilerinizi dışa aktarın.",
+    "step2": "WeekToDo 3’ü açın ve yedek dosyanızı içe aktarın.",
+    "cancel": "İptal",
+    "continue": "İndirmeye devam et",
+    "got_it": "Anladım"
   }
 }

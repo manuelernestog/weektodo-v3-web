@@ -41,6 +41,7 @@ const downloadHref = localizePath("/download", lang);
         <a
           href="https://github.com/manuelernestog/weektodo/releases/download/v3.0.0/WeekToDo.Setup.3.0.0.exe"
           data-os-cta="windows"
+          data-download-link
           class="inline-flex items-center justify-center gap-2 px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change font-label text-label-lg"
         >
           <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 16 16" aria-hidden="true">
@@ -64,6 +65,7 @@ const downloadHref = localizePath("/download", lang);
           <div class="absolute left-1/2 -translate-x-1/2 mt-2 w-44 rounded-lg border border-light-outline-variant bg-light-surface-container-lowest shadow-lg p-1.5 flex flex-col gap-0.5 text-left z-30">
             <a
               href="https://github.com/manuelernestog/weektodo/releases/download/v3.0.0/WeekToDo-3.0.0.dmg"
+              data-download-link
               class="flex items-center justify-between px-3 py-1.5 rounded-sm font-label text-label-sm text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change"
             >
               <span>Apple Silicon / Intel</span>
@@ -71,6 +73,7 @@ const downloadHref = localizePath("/download", lang);
             </a>
             <a
               href="https://github.com/manuelernestog/weektodo/releases/download/v3.0.0/WeekToDo-3.0.0.pkg"
+              data-download-link
               class="flex items-center justify-between px-3 py-1.5 rounded-sm font-label text-label-sm text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change"
             >
               <span>Installer</span>
@@ -94,24 +97,28 @@ const downloadHref = localizePath("/download", lang);
           <div class="absolute left-1/2 -translate-x-1/2 mt-2 w-40 rounded-lg border border-light-outline-variant bg-light-surface-container-lowest shadow-lg p-1.5 flex flex-col gap-0.5 text-left z-30">
             <a
               href="https://github.com/manuelernestog/weektodo/releases/download/v3.0.0/WeekToDo_3.0.0_amd64.deb"
+              data-download-link
               class="px-3 py-1.5 rounded-sm font-label text-label-sm text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change"
             >
               .deb (Debian / Ubuntu)
             </a>
             <a
               href="https://github.com/manuelernestog/weektodo/releases/download/v3.0.0/WeekToDo-3.0.0.x86_64.rpm"
+              data-download-link
               class="px-3 py-1.5 rounded-sm font-label text-label-sm text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change"
             >
               .rpm (Fedora / RHEL)
             </a>
             <a
               href="https://github.com/manuelernestog/weektodo/releases/download/v3.0.0/WeekToDo-3.0.0.pacman"
+              data-download-link
               class="px-3 py-1.5 rounded-sm font-label text-label-sm text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change"
             >
               .pacman (Arch)
             </a>
             <a
               href="https://github.com/manuelernestog/weektodo/releases/download/v3.0.0/WeekToDo-3.0.0.AppImage"
+              data-download-link
               class="px-3 py-1.5 rounded-sm font-label text-label-sm text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change"
             >
               AppImage
@@ -120,6 +127,7 @@ const downloadHref = localizePath("/download", lang);
               href="https://snapcraft.io/weektodo"
               target="_blank"
               rel="noopener noreferrer"
+              data-download-link
               class="px-3 py-1.5 rounded-sm font-label text-label-sm text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change"
             >
               Snap Store

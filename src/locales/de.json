@@ -219,5 +219,15 @@
       "made_by": "Erstellt von Manuel Ernesto Garcia",
       "license_note": "Open Source · GPLv3-Lizenz"
     }
+  },
+  "v2_migration": {
+    "badge": "Wichtiger Hinweis · v2 auf v3",
+    "title": "Wechselst du von WeekToDo v2?",
+    "description": "WeekToDo 3 ist eine komplett neue App. Deine Daten aus Version 2 werden nicht automatisch migriert.",
+    "step1": "Exportiere zuerst deine Daten aus WeekToDo v2.",
+    "step2": "Öffne WeekToDo 3 und importiere deine Sicherungsdatei.",
+    "cancel": "Abbrechen",
+    "continue": "Weiter zum Download",
+    "got_it": "Verstanden"
   }
 }

@@ -1,0 +1,40 @@
+---
+import { DEFAULT_LOCALE, useTranslations } from "../i18n/utils";
+
+export interface Props {
+  lang?: string;
+}
+
+const { lang = DEFAULT_LOCALE } = Astro.props;
+const { t } = useTranslations(lang);
+---
+
+<div class="rounded-lg border border-amber-500/30 bg-amber-500/8 p-gutter-md flex flex-col gap-gutter-sm text-left">
+  <div class="flex items-start gap-gutter-sm">
+    <span class="material-symbols-outlined text-title-md text-amber-700 dark:text-amber-300 shrink-0 mt-0.5" aria-hidden="true">
+      warning
+    </span>
+    <div class="flex flex-col gap-0.5">
+      <p class="font-headline text-title-md text-amber-950 dark:text-amber-100 leading-snug">
+        {t("v2_migration.title")}
+      </p>
+      <p class="font-body text-body-md text-amber-900/85 dark:text-amber-200/85 text-pretty">
+        {t("v2_migration.description")}
+      </p>
+    </div>
+  </div>
+  <ol class="flex flex-col gap-1.5 pl-7">
+    <li class="flex items-start gap-gutter-xs font-body text-body-md text-light-on-surface">
+      <span class="w-5 h-5 shrink-0 mt-0.5 rounded-full bg-amber-500/20 text-amber-900 dark:text-amber-200 font-label text-label-sm font-semibold flex items-center justify-center">
+        1
+      </span>
+      <span>{t("v2_migration.step1")}</span>
+    </li>
+    <li class="flex items-start gap-gutter-xs font-body text-body-md text-light-on-surface">
+      <span class="w-5 h-5 shrink-0 mt-0.5 rounded-full bg-amber-500/20 text-amber-900 dark:text-amber-200 font-label text-label-sm font-semibold flex items-center justify-center">
+        2
+      </span>
+      <span>{t("v2_migration.step2")}</span>
+    </li>
+  </ol>
+</div>

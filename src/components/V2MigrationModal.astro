@@ -1,0 +1,75 @@
+---
+import { DEFAULT_LOCALE, useTranslations } from "../i18n/utils";
+import V2MigrationNotice from "./V2MigrationNotice.astro";
+
+export interface Props {
+  lang?: string;
+}
+
+const { lang = DEFAULT_LOCALE } = Astro.props;
+const { t } = useTranslations(lang);
+---
+
+<dialog
+  id="v2-migration-dialog"
+  class="m-auto w-[min(92vw,520px)] rounded-xl border border-light-outline-variant bg-light-surface-container-lowest p-0 shadow-2xl backdrop:bg-black/45"
+  aria-labelledby="v2-migration-title"
+>
+  <div class="p-gutter-lg border-b border-light-outline-variant flex items-center justify-between gap-gutter-md">
+    <div class="flex items-center gap-gutter-sm">
+      <span class="material-symbols-outlined text-title-lg text-light-secondary" aria-hidden="true">check_circle</span>
+      <h3 id="v2-migration-title" class="font-headline text-title-lg text-light-on-surface">
+        {t("download.thanks_for_download")}
+      </h3>
+    </div>
+    <button
+      type="button"
+      id="v2-migration-close"
+      class="w-8 h-8 shrink-0 rounded-full border border-light-outline-variant flex items-center justify-center text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change cursor-pointer"
+      aria-label={t("v2_migration.got_it")}
+    >
+      <span class="material-symbols-outlined text-body-md" aria-hidden="true">close</span>
+    </button>
+  </div>
+
+  <div class="p-gutter-lg flex flex-col gap-gutter-md">
+    <V2MigrationNotice lang={lang} />
+
+    <div class="flex items-center justify-end">
+      <button
+        type="button"
+        id="v2-migration-ok"
+        class="px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change font-label text-label-lg cursor-pointer"
+      >
+        {t("v2_migration.got_it")}
+      </button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  const dialog = document.getElementById("v2-migration-dialog") as HTMLDialogElement | null;
+  const closeBtn = document.getElementById("v2-migration-close");
+  const okBtn = document.getElementById("v2-migration-ok");
+  const hasDownloadSupportDialog = Boolean(document.getElementById("download-support-dialog"));
+
+  if (!hasDownloadSupportDialog) {
+    document.addEventListener("click", (event) => {
+      const target = event.target as HTMLElement | null;
+      const link = target?.closest<HTMLAnchorElement>("a[data-download-link]");
+      if (!link || !dialog) return;
+
+      // Do NOT preventDefault: let the download start immediately.
+      dialog.showModal();
+    });
+  }
+
+  closeBtn?.addEventListener("click", () => dialog?.close());
+  okBtn?.addEventListener("click", () => dialog?.close());
+
+  dialog?.addEventListener("click", (event) => {
+    if (event.target === dialog) {
+      dialog.close();
+    }
+  });
+</script>
