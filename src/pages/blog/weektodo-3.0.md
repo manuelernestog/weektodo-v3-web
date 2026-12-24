@@ -1,9 +1,9 @@
 ---
 layout: "../../layout/PostLayout.astro"
-title: "Introducing WeekToDo 3.0: Time-Blocking, AI Agent & Encrypted Sync"
-description: "WeekToDo 3.0 is here with hourly time-blocking, custom boards, an offline-capable AI scheduling agent, a print module, and end-to-end encrypted sync."
+title: "Introducing WeekToDo 3.0: Time-Blocking, AI Agent, Mobile & Encrypted Sync"
+description: "WeekToDo 3.0 is here with hourly time-blocking, custom boards, an offline-capable AI scheduling agent, a print module, end-to-end encrypted sync, and a new mobile companion app."
 pubDate: "Dec 09 2026"
-heroImage: "/img/v3/preview-list-light.webp"
+heroImage: "/img/posts/weektodo-3.0-preview.webp"
 ---
 
 WeekToDo 3.0 is our biggest release yet. Built around local-first privacy and zero-friction planning, this release expands WeekToDo from a minimalist weekly to-do list into a complete, adaptable workspace where you can move seamlessly between simple lists, hourly time-blocking, and custom project boards.
@@ -35,7 +35,15 @@ WeekToDo 3.0 introduces an optional **AI Assistant** that understands your sched
 
 ## End-to-End Encrypted Sync & Local-First Privacy
 
-Your data stays on your device, with no mandatory account or proprietary cloud lock-in. Keep your desktop devices in sync with **end-to-end encryption** via **Shared Folders**, **Syncthing**, **Google Drive**, or **WebDAV**, plus instant local backups anytime. Native iOS and Android companion apps with full E2E encrypted sync support are also on the way.
+Your data stays on your device, with no mandatory account or proprietary cloud lock-in. Keep your devices in sync with **end-to-end encryption** via **Shared Folders**, **Syncthing**, **Google Drive**, or **WebDAV**, plus instant local backups anytime.
+
+## WeekToDo on Mobile
+
+Take your weekly planner wherever you go. The new **WeekToDo mobile app** brings the same minimalist, distraction-free experience to your phone—complete with your weekly calendar, task lists, time-blocks, light and dark themes, and full **end-to-end encrypted sync** with your desktop devices.
+
+<img src="/img/v3/mobile-preview-light.png" alt="WeekToDo 3.0 mobile app preview" width="626" height="1257" class="mx-auto my-8 w-full max-w-[280px] h-auto" loading="lazy" />
+
+Android (`.apk`) is available to download directly today, with iOS support coming next.
 
 ## Paper & Cards, Light & Dark
 
@@ -45,7 +53,7 @@ Customize your workspace with ruled-paper lines or structured cards, in **Light*
 
 ## Download WeekToDo 3.0
 
-WeekToDo remains **free and Open Source** under the **GPLv3** license, available natively for **Windows**, **macOS** (Apple Silicon & Intel), and **Linux** (`.deb`, `.rpm`, `.AppImage`).
+WeekToDo remains **free and Open Source** under the **GPLv3** license, available natively for **Windows** (`.exe`, `.msi` — x64 & ARM64), **macOS** (Apple Silicon & Intel), **Linux** (`.deb`, `.rpm`, `.AppImage` — x64 & ARM64), and **Android** (`.apk`).
 
 - [Download WeekToDo 3.0](/download/)
 - [Support the project](/support-us/)
