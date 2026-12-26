@@ -229,5 +229,15 @@
     "cancel": "रद्द करें",
     "continue": "डाउनलोड जारी रखें",
     "got_it": "समझ गया"
+  },
+  "macos_install": {
+    "title": "macOS पर इंस्टॉलेशन",
+    "description": "यह ऐप ओपन सोर्स है और Apple द्वारा नोटराइज़ नहीं है, इसलिए पहली बार खोलने पर macOS एक चेतावनी दिखाएगा।",
+    "step1": "WeekToDo.app को Applications फ़ोल्डर में ड्रैग करें।",
+    "step2": "इसे खोलने का प्रयास करें (macOS पहली बार इसे ब्लॉक करेगा)।",
+    "step3": "System Settings → Privacy & Security में जाएं, WeekToDo सूचना तक स्क्रॉल करें और Open Anyway पर क्लिक करें।",
+    "terminal_toggle": "यदि आप इसे एक ही कमांड से करना चाहते हैं (या बटन दिखाई नहीं दे रहा है)",
+    "copy": "कॉपी करें",
+    "copied": "कॉपी हो गया"
   }
 }

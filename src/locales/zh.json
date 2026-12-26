@@ -229,5 +229,15 @@
     "cancel": "取消",
     "continue": "继续下载",
     "got_it": "知道了"
+  },
+  "macos_install": {
+    "title": "macOS 安装说明",
+    "description": "此应用为开源软件，未经 Apple 公证，因此首次打开时 macOS 会显示提示。",
+    "step1": "将 WeekToDo.app 拖入“应用程序”文件夹。",
+    "step2": "尝试打开它（macOS 会阻止首次运行）。",
+    "step3": "前往“系统设置”→“隐私与安全性”，向下滚动找到 WeekToDo 提示，点击“仍要打开”。",
+    "terminal_toggle": "如果你更喜欢用一条命令完成（或未看到按钮）",
+    "copy": "复制",
+    "copied": "已复制"
   }
 }

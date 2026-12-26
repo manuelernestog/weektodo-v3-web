@@ -229,5 +229,15 @@
     "cancel": "Cancel",
     "continue": "Continue to download",
     "got_it": "Got it"
+  },
+  "macos_install": {
+    "title": "Installing on macOS",
+    "description": "This app is open source and not notarized by Apple, so macOS will show a warning the first time you open it.",
+    "step1": "Drag WeekToDo.app to the Applications folder.",
+    "step2": "Try to open it (macOS will block the first launch).",
+    "step3": "Go to System Settings → Privacy & Security, scroll down to the WeekToDo notice, and click Open Anyway.",
+    "terminal_toggle": "If you prefer to do it with a single command (or the button doesn't appear)",
+    "copy": "Copy",
+    "copied": "Copied"
   }
 }

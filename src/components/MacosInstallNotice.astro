@@ -1,0 +1,113 @@
+---
+import { DEFAULT_LOCALE, useTranslations } from "../i18n/utils";
+
+export interface Props {
+  lang?: string;
+}
+
+const { lang = DEFAULT_LOCALE } = Astro.props;
+const { t } = useTranslations(lang);
+const command = "xattr -dr com.apple.quarantine /Applications/WeekToDo.app";
+---
+
+<div
+  class="rounded-lg border border-light-outline-variant bg-light-surface-container-low p-gutter-md flex flex-col gap-gutter-sm text-left"
+  data-macos-install-notice
+>
+  <div class="flex items-start gap-gutter-sm">
+    <span class="material-symbols-outlined text-title-md text-light-on-surface shrink-0 mt-0.5" aria-hidden="true">
+      laptop_mac
+    </span>
+    <div class="flex flex-col gap-0.5">
+      <p class="font-headline text-title-md text-light-on-surface leading-snug">
+        {t("macos_install.title")}
+      </p>
+      <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+        {t("macos_install.description")}
+      </p>
+    </div>
+  </div>
+
+  <ol class="flex flex-col gap-1.5 pl-7">
+    <li class="flex items-start gap-gutter-xs font-body text-body-md text-light-on-surface">
+      <span class="w-5 h-5 shrink-0 mt-0.5 rounded-full bg-light-surface-container-high text-light-on-surface font-label text-label-sm font-semibold flex items-center justify-center">
+        1
+      </span>
+      <span>{t("macos_install.step1")}</span>
+    </li>
+    <li class="flex items-start gap-gutter-xs font-body text-body-md text-light-on-surface">
+      <span class="w-5 h-5 shrink-0 mt-0.5 rounded-full bg-light-surface-container-high text-light-on-surface font-label text-label-sm font-semibold flex items-center justify-center">
+        2
+      </span>
+      <span>{t("macos_install.step2")}</span>
+    </li>
+    <li class="flex items-start gap-gutter-xs font-body text-body-md text-light-on-surface">
+      <span class="w-5 h-5 shrink-0 mt-0.5 rounded-full bg-light-surface-container-high text-light-on-surface font-label text-label-sm font-semibold flex items-center justify-center">
+        3
+      </span>
+      <span>{t("macos_install.step3")}</span>
+    </li>
+  </ol>
+
+  <details class="group pt-1 pl-7" data-macos-terminal-details>
+    <summary class="list-none cursor-pointer inline-flex items-center gap-1 font-body text-[12px] leading-snug text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change select-none">
+      <span class="material-symbols-outlined text-[16px] transition-transform duration-200 group-open:rotate-90" aria-hidden="true">
+        chevron_right
+      </span>
+      <span class="underline decoration-light-outline-variant underline-offset-2">
+        {t("macos_install.terminal_toggle")}
+      </span>
+    </summary>
+
+    <div class="mt-2 rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-2 flex items-center gap-2">
+      <code class="font-mono text-[12px] text-light-on-surface break-all flex-1 select-all">{command}</code>
+      <button
+        type="button"
+        data-copy-command={command}
+        data-label-copy={t("macos_install.copy")}
+        data-label-copied={t("macos_install.copied")}
+        aria-label={t("macos_install.copy")}
+        class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-sm border border-light-outline-variant bg-light-surface-container-low hover:bg-light-surface-container text-light-on-surface font-label text-[12px] transition-colors duration-state-change cursor-pointer"
+      >
+        <span class="material-symbols-outlined text-[14px]" aria-hidden="true" data-copy-icon>content_copy</span>
+        <span data-copy-text>{t("macos_install.copy")}</span>
+      </button>
+    </div>
+  </details>
+</div>
+
+<script>
+  document.addEventListener("click", async (event) => {
+    const target = event.target as HTMLElement | null;
+    const btn = target?.closest<HTMLButtonElement>("button[data-copy-command]");
+    if (!btn) return;
+
+    const command = btn.dataset.copyCommand ?? "";
+    const copiedLabel = btn.dataset.labelCopied ?? "Copied";
+    const copyLabel = btn.dataset.labelCopy ?? "Copy";
+    const textEl = btn.querySelector<HTMLElement>("[data-copy-text]");
+    const iconEl = btn.querySelector<HTMLElement>("[data-copy-icon]");
+
+    try {
+      await navigator.clipboard.writeText(command);
+    } catch {
+      const textarea = document.createElement("textarea");
+      textarea.value = command;
+      textarea.setAttribute("readonly", "");
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand("copy");
+      document.body.removeChild(textarea);
+    }
+
+    if (textEl) textEl.textContent = copiedLabel;
+    if (iconEl) iconEl.textContent = "check";
+
+    window.setTimeout(() => {
+      if (textEl) textEl.textContent = copyLabel;
+      if (iconEl) iconEl.textContent = "content_copy";
+    }, 1800);
+  });
+</script>

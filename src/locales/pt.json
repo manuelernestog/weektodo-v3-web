@@ -229,5 +229,15 @@
     "cancel": "Cancelar",
     "continue": "Continuar para o download",
     "got_it": "Entendi"
+  },
+  "macos_install": {
+    "title": "Instalação no macOS",
+    "description": "Este app é de código aberto e não é notarizado pela Apple, por isso o macOS exibirá um aviso na primeira vez.",
+    "step1": "Arraste WeekToDo.app para a pasta Aplicativos.",
+    "step2": "Tente abri-lo (o macOS bloqueará a primeira execução).",
+    "step3": "Vá em Ajustes do Sistema → Privacidade e Segurança, role até o aviso do WeekToDo e clique em Abrir Mesmo Assim.",
+    "terminal_toggle": "Se preferir fazer com um único comando (ou se o botão não aparecer)",
+    "copy": "Copiar",
+    "copied": "Copiado"
   }
 }

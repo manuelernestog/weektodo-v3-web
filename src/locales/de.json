@@ -229,5 +229,15 @@
     "cancel": "Abbrechen",
     "continue": "Weiter zum Download",
     "got_it": "Verstanden"
+  },
+  "macos_install": {
+    "title": "Installation unter macOS",
+    "description": "Diese App ist Open Source und nicht von Apple notarisiert, daher zeigt macOS beim ersten Start eine Warnung an.",
+    "step1": "Ziehe WeekToDo.app in den Ordner Programme.",
+    "step2": "Versuche sie zu öffnen (macOS blockiert den ersten Start).",
+    "step3": "Gehe zu Systemeinstellungen → Datenschutz & Sicherheit, scrolle zum Hinweis für WeekToDo und klicke auf Trotzdem öffnen.",
+    "terminal_toggle": "Falls du es lieber mit einem einzigen Befehl machen möchtest (oder die Schaltfläche nicht erscheint)",
+    "copy": "Kopieren",
+    "copied": "Kopiert"
   }
 }

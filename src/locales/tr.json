@@ -229,5 +229,15 @@
     "cancel": "İptal",
     "continue": "İndirmeye devam et",
     "got_it": "Anladım"
+  },
+  "macos_install": {
+    "title": "macOS Kurulumu",
+    "description": "Bu uygulama açık kaynaklıdır ve Apple tarafından noter tasdikli değildir, bu nedenle macOS ilk açılışta bir uyarı gösterecektir.",
+    "step1": "WeekToDo.app dosyasını Uygulamalar klasörüne sürükleyin.",
+    "step2": "Açmayı deneyin (macOS ilk çalıştırmayı engelleyecektir).",
+    "step3": "Sistem Ayarları → Gizlilik ve Güvenlik bölümüne gidin, WeekToDo uyarısına kadar kaydırın ve Yine de Aç seçeneğine tıklayın.",
+    "terminal_toggle": "Tek bir komutla yapmayı tercih ederseniz (veya düğme görünmüyorsa)",
+    "copy": "Kopyala",
+    "copied": "Kopyalandı"
   }
 }

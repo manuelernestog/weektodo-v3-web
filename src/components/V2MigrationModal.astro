@@ -1,6 +1,7 @@
 ---
 import { DEFAULT_LOCALE, useTranslations } from "../i18n/utils";
 import V2MigrationNotice from "./V2MigrationNotice.astro";
+import MacosInstallNotice from "./MacosInstallNotice.astro";
 
 export interface Props {
   lang?: string;
@@ -12,7 +13,7 @@ const { t } = useTranslations(lang);
 
 <dialog
   id="v2-migration-dialog"
-  class="m-auto w-[min(92vw,520px)] rounded-xl border border-light-outline-variant bg-light-surface-container-lowest p-0 shadow-2xl backdrop:bg-black/45"
+  class="m-auto w-[min(92vw,560px)] max-h-[90vh] overflow-y-auto rounded-xl border border-light-outline-variant bg-light-surface-container-lowest p-0 shadow-2xl backdrop:bg-black/45"
   aria-labelledby="v2-migration-title"
 >
   <div class="p-gutter-lg border-b border-light-outline-variant flex items-center justify-between gap-gutter-md">
@@ -33,6 +34,10 @@ const { t } = useTranslations(lang);
   </div>
 
   <div class="p-gutter-lg flex flex-col gap-gutter-md">
+    <div id="macos-install-notice-container" class="hidden">
+      <MacosInstallNotice lang={lang} />
+    </div>
+
     <V2MigrationNotice lang={lang} />
 
     <div class="flex items-center justify-end">
@@ -51,13 +56,30 @@ const { t } = useTranslations(lang);
   const dialog = document.getElementById("v2-migration-dialog") as HTMLDialogElement | null;
   const closeBtn = document.getElementById("v2-migration-close");
   const okBtn = document.getElementById("v2-migration-ok");
+  const macosContainer = document.getElementById("macos-install-notice-container");
+  const macosDetails = macosContainer?.querySelector<HTMLDetailsElement>("[data-macos-terminal-details]");
   const hasDownloadSupportDialog = Boolean(document.getElementById("download-support-dialog"));
+
+  function isMacosDownloadLink(link: HTMLAnchorElement): boolean {
+    const asset = link.dataset.releaseAsset ?? "";
+    if (asset.startsWith("macos_")) return true;
+    const href = (link.getAttribute("href") ?? "").toLowerCase();
+    return href.endsWith(".dmg");
+  }
 
   if (!hasDownloadSupportDialog) {
     document.addEventListener("click", (event) => {
       const target = event.target as HTMLElement | null;
       const link = target?.closest<HTMLAnchorElement>("a[data-download-link]");
       if (!link || !dialog) return;
+
+      if (macosContainer) {
+        const showMacos = isMacosDownloadLink(link);
+        macosContainer.classList.toggle("hidden", !showMacos);
+        if (macosDetails) {
+          macosDetails.open = false;
+        }
+      }
 
       // Do NOT preventDefault: let the download start immediately.
       dialog.showModal();

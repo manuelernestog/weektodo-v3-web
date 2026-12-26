@@ -229,5 +229,15 @@
     "cancel": "Annulla",
     "continue": "Continua con il download",
     "got_it": "Ho capito"
+  },
+  "macos_install": {
+    "title": "Installazione su macOS",
+    "description": "Questa app è open source e non è notarizzata da Apple, quindi macOS mostrerà un avviso al primo avvio.",
+    "step1": "Trascina WeekToDo.app nella cartella Applicazioni.",
+    "step2": "Prova ad aprirla (macOS bloccherà il primo avvio).",
+    "step3": "Vai in Impostazioni di Sistema → Privacy e sicurezza, scorri fino all'avviso di WeekToDo e fai clic su Apri comunque.",
+    "terminal_toggle": "Se preferisci farlo con un solo comando (o se il pulsante non appare)",
+    "copy": "Copia",
+    "copied": "Copiato"
   }
 }
